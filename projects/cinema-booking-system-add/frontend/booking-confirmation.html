@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - CineMax</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">CineMax</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="movies.html">Movies</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <!-- Dynamically filled -->
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="confirmation-container">
+                <div class="confirmation-card">
+                    <div class="confirmation-header">
+                        <div class="confirmation-icon">✅</div>
+                        <h1>Booking Confirmed!</h1>
+                        <p>Your tickets have been booked successfully</p>
+                    </div>
+
+                    <div class="confirmation-details">
+                        <h2>Booking Details</h2>
+                        <div id="confirmationDetails">
+                            <!-- Details will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="confirmation-actions">
+                        <button class="btn btn-primary" onclick="printTicket()">Print Ticket</button>
+                        <button class="btn btn-secondary" onclick="goToDashboard()">Go to Dashboard</button>
+                        <button class="btn btn-secondary" onclick="bookMore()">Book More Tickets</button>
+                    </div>
+
+                    <div class="confirmation-note">
+                        <p>📧 A confirmation email has been sent to your registered email address.</p>
+                        <p>🎫 Please show this ticket at the cinema counter.</p>
+                        <p>⏰ Arrive at least 30 minutes before the showtime.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CineMax</h3>
+                    <p>Thank you for choosing CineMax!</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            cinemaSystem.updateUIForAuth();
+            loadConfirmationDetails();
+        });
+
+        function loadConfirmationDetails() {
+            const bookingId = localStorage.getItem('lastBookingId') || 'BK' + Date.now();
+            const selectedSeats = JSON.parse(localStorage.getItem('selectedSeats') || '[]');
+            const selectedShowtime = JSON.parse(localStorage.getItem('selectedShowtime') || '{}');
+            const movieId = localStorage.getItem('selectedMovie');
+            const customerData = JSON.parse(localStorage.getItem('customerData') || '{}');
+            const totalAmount = localStorage.getItem('totalAmount');
+
+            const movies = {
+                '1': { title: 'Avengers: Endgame' },
+                '2': { title: 'The Batman' },
+                '3': { title: 'Spider-Man: No Way Home' },
+                '4': { title: 'Dune' }
+            };
+
+            const movie = movies[movieId] || { title: 'Selected Movie' };
+
+            const confirmationDetails = document.getElementById('confirmationDetails');
+            confirmationDetails.innerHTML = `
+                <div class="confirmation-item">
+                    <strong>Booking ID:</strong> ${bookingId}
+                </div>
+                <div class="confirmation-item">
+                    <strong>Movie:</strong> ${movie.title}
+                </div>
+                <div class="confirmation-item">
+                    <strong>Showtime:</strong> ${new Date(selectedShowtime.time).toLocaleString()}
+                    <br><small>Theater: ${selectedShowtime.theater}</small>
+                </div>
+                <div class="confirmation-item">
+                    <strong>Seats:</strong> ${selectedSeats.map(seat => seat.id).join(', ')}
+                </div>
+                <div class="confirmation-item">
+                    <strong>Customer:</strong> ${customerData.name}
+                </div>
+                <div class="confirmation-item">
+                    <strong>Email:</strong> ${customerData.email}
+                </div>
+                <div class="confirmation-item">
+                    <strong>Phone:</strong> ${customerData.phone}
+                </div>
+                <div class="confirmation-item total">
+                    <strong>Total Paid:</strong> $${parseInt(totalAmount) + 2}
+                </div>
+            `;
+        }
+
+        function printTicket() {
+            window.print();
+        }
+
+        function goToDashboard() {
+            window.location.href = 'dashboard.html';
+        }
+
+        function bookMore() {
+            window.location.href = 'movies.html';
+        }
+    </script>
+
+    <style>
+        .confirmation-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60vh;
+            padding: 2rem 0;
+        }
+
+        .confirmation-card {
+            background: var(--secondary-light);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            border: 2px solid var(--primary);
+        }
+
+        .confirmation-header {
+            margin-bottom: 2rem;
+        }
+
+        .confirmation-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .confirmation-header h1 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .confirmation-details {
+            text-align: left;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+        }
+
+        .confirmation-details h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .confirmation-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-dark);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .confirmation-item:last-child {
+            border-bottom: none;
+        }
+
+        .confirmation-item.total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
+            border-top: 2px solid var(--gray-dark);
+            margin-top: 1rem;
+            padding-top: 1rem;
+        }
+
+        .confirmation-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .confirmation-note {
+            background: rgba(40, 167, 69, 0.1);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--success);
+            text-align: left;
+        }
+
+        .confirmation-note p {
+            margin-bottom: 0.5rem;
+        }
+
+        .confirmation-note p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .confirmation-card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .confirmation-actions {
+                flex-direction: column;
+            }
+
+            .confirmation-actions .btn {
+                width: 100%;
+            }
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            .confirmation-card {
+                border: none;
+                box-shadow: none;
+            }
+            
+            .confirmation-actions {
+                display: none;
+            }
+        }
+    </style>
+</body>
+</html>

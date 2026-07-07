@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Details - CineMax</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">CineMax</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="movies.html">Movies</a></li>
+                <li><a href="booking.html" class="active">Booking</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <!-- Dynamically filled -->
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Booking Steps -->
+            <div class="booking-steps">
+                <div class="step completed">
+                    <div class="step-number">1</div>
+                    <span>Select Movie</span>
+                </div>
+                <div class="step completed">
+                    <div class="step-number">2</div>
+                    <span>Select Seats</span>
+                </div>
+                <div class="step active">
+                    <div class="step-number">3</div>
+                    <span>Booking Details</span>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <span>Payment</span>
+                </div>
+            </div>
+
+            <div class="booking-details-layout">
+                <div class="booking-summary-card">
+                    <h2>Booking Summary</h2>
+                    <div id="bookingDetails">
+                        <!-- Booking details will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="customer-details">
+                    <h2>Your Information</h2>
+                    <form id="customerForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="specialRequests">Special Requests (Optional)</label>
+                            <textarea id="specialRequests" name="specialRequests" rows="3" placeholder="Any special requirements..."></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="goBackToSeats()">Back to Seats</button>
+                            <button type="submit" class="btn btn-primary">Proceed to Payment</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CineMax</h3>
+                    <p>Secure and easy ticket booking</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="faq.html">Booking FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            cinemaSystem.updateUIForAuth();
+            loadBookingSummary();
+            setupFormValidation();
+        });
+
+        function loadBookingSummary() {
+            const selectedSeats = JSON.parse(localStorage.getItem('selectedSeats') || '[]');
+            const selectedShowtime = JSON.parse(localStorage.getItem('selectedShowtime') || '{}');
+            const movieId = localStorage.getItem('selectedMovie');
+            const totalAmount = localStorage.getItem('totalAmount');
+
+            if (!selectedSeats.length || !selectedShowtime.time) {
+                cinemaSystem.showNotification('Please complete seat selection first', 'error');
+                setTimeout(() => {
+                    window.location.href = 'seats.html';
+                }, 2000);
+                return;
+            }
+
+            // Demo movie data
+            const movies = {
+                '1': { title: 'Avengers: Endgame' },
+                '2': { title: 'The Batman' },
+                '3': { title: 'Spider-Man: No Way Home' },
+                '4': { title: 'Dune' }
+            };
+
+            const movie = movies[movieId] || { title: 'Selected Movie' };
+
+            const regularSeats = selectedSeats.filter(seat => seat.type === 'regular');
+            const vipSeats = selectedSeats.filter(seat => seat.type === 'vip');
+
+            const bookingDetails = document.getElementById('bookingDetails');
+            bookingDetails.innerHTML = `
+                <div class="summary-item">
+                    <strong>Movie:</strong> ${movie.title}
+                </div>
+                <div class="summary-item">
+                    <strong>Showtime:</strong> ${new Date(selectedShowtime.time).toLocaleString()} 
+                    <br><small>${selectedShowtime.theater}</small>
+                </div>
+                <div class="summary-item">
+                    <strong>Seats:</strong> ${selectedSeats.map(seat => seat.id).join(', ')}
+                </div>
+                <div class="summary-item">
+                    <strong>Regular Seats:</strong> ${regularSeats.length} x $12 = $${regularSeats.length * 12}
+                </div>
+                <div class="summary-item">
+                    <strong>VIP Seats:</strong> ${vipSeats.length} x $18 = $${vipSeats.length * 18}
+                </div>
+                <div class="summary-item">
+                    <strong>Booking Fee:</strong> $2.00
+                </div>
+                <div class="summary-item total">
+                    <strong>Total Amount:</strong> $${parseInt(totalAmount) + 2}
+                </div>
+            `;
+
+            // Pre-fill form if user is logged in
+            if (cinemaSystem.currentUser) {
+                document.getElementById('fullName').value = cinemaSystem.currentUser.name;
+                document.getElementById('email').value = cinemaSystem.currentUser.email;
+                document.getElementById('phone').value = cinemaSystem.currentUser.phone;
+            }
+        }
+
+        function setupFormValidation() {
+            document.getElementById('customerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(this);
+                const customerData = {
+                    name: formData.get('fullName'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    specialRequests: formData.get('specialRequests')
+                };
+
+                // Validate form
+                if (!customerData.name || !customerData.email || !customerData.phone) {
+                    cinemaSystem.showNotification('Please fill all required fields', 'error');
+                    return;
+                }
+
+                if (!cinemaSystem.validateEmail(customerData.email)) {
+                    cinemaSystem.showNotification('Please enter a valid email address', 'error');
+                    return;
+                }
+
+                if (!cinemaSystem.validatePhone(customerData.phone)) {
+                    cinemaSystem.showNotification('Please enter a valid phone number', 'error');
+                    return;
+                }
+
+                // Store customer data and proceed to payment
+                localStorage.setItem('customerData', JSON.stringify(customerData));
+                cinemaSystem.showNotification('Booking details saved!', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'payment.html';
+                }, 1500);
+            });
+        }
+
+        function goBackToSeats() {
+            window.location.href = 'seats.html';
+        }
+    </script>
+</body>
+</html>

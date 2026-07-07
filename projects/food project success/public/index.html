@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodSave - Waste Management System</title>
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #388E3C;
+            --accent-color: #8BC34A;
+            --light-color: #F1F8E9;
+            --dark-color: #1B5E20;
+            --text-color: #333;
+            --error-color: #f44336;
+            --warning-color: #FF9800;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        nav a:hover {
+            opacity: 0.8;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--dark-color);
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Main Content Styles */
+        main {
+            flex: 1;
+            padding: 2rem;
+        }
+        
+        .page {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            background-image: url('https://pbs.twimg.com/media/FEX9U9HVEAA7Uqg?format=jpg&name=900x900');
+            opacity: 0.8;
+            background-repeat: round;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: rgb(231, 174, 174);
+            font-weight: bold;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 0.5rem 0;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .dashboard-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .action-card {
+            background-image: url('https://caliberstrong.com/wp-content/uploads/2020/04/big-feast.jpg');
+            border-radius: 8px;
+            background-repeat: round;
+            opacity: 0.8;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .action-card-m {
+            background-image: url('https://pbs.twimg.com/media/FEX9U9HVEAA7Uqg?format=jpg&name=900x900');
+            background-repeat: no-repeat; /* Prevents image repetition */
+            opacity: 1.0;
+            border-radius: 10px;
+        }
+
+        .action-card-m h3{
+            margin: 2%;
+            font-weight: bold;
+            color: white;
+
+
+        }
+
+        
+        .action-card-a {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        label[for="food-name"] {
+        font-style: italic;
+        color: white
+        }
+
+        label[for="food-category"] {
+        font-style: italic;
+        color: white
+        }
+
+        label[for="expiry-date"] {
+        font-style: italic;
+        color: white
+        }
+
+        label[for="quantity"] {
+        font-style: italic;
+        color: white
+        }
+
+
+        .action-card h3 {
+            margin-bottom: 1rem;
+            color:white;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .form-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        
+        /* Food Items List */
+        .food-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .food-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .food-card-header {
+            padding: 1rem;
+            background-color: var(--light-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .food-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .food-category {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .food-card-body {
+            padding: 1rem;
+        }
+        
+        .food-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .expiry-date {
+            color: var(--warning-color);
+            font-weight: 500;
+        }
+        
+        .food-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.9rem;
+        }
+        
+        .btn-success {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">🍽️</span>
+                <h1>Food Save</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" data-page="home">Home</a></li>
+                    <li><a href="#" data-page="dashboard">Dashboard</a></li>
+                    <li><a href="#" data-page="food-items">Food Items</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button id="login-btn" class="btn btn-outline">Login</button>
+                <button id="signup-btn" class="btn btn-primary">Sign Up</button>
+                <button id="logout-btn" class="btn btn-outline" style="display: none;">Logout</button>
+            </div>
+        </header>
+        
+        <main>
+            <!-- Home Page -->
+            <section id="home" class="page active">
+                <div class="hero">
+                    <h2>Waste Management System</h2>
+                    <p>Reduce Food Waste, Save Our Planet. Track your food inventory, reduce waste, and contribute to a sustainable future with our comprehensive food waste management system.</p>
+                    <button class="btn btn-primary" id="get-started-btn">Get Started</button>
+                </div>
+                
+                <div class="dashboard-actions">
+                    <div class="action-card-a">
+                        <h3>Track Your Food - Coming Soon</h3>
+                        <p>Keep track of expiration dates and consumption patterns to minimize waste.</p>
+                    </div>
+                    <div class="action-card-a">
+                        <h3>Smart Notifications - Coming Soon</h3>
+                        <p>Receive alerts when your food items are approaching their expiration dates.</p>
+                    </div>
+                    <div class="action-card-a">
+                        <h3>Analytics & Reports - Coming Soon</h3>
+                        <p>Gain insights into your food consumption habits and waste patterns.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Dashboard Page -->
+            <section id="dashboard" class="page">
+                <h2>Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Food Items</div>
+                        <div class="stat-value" id="total-items">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Expiring Soon</div>
+                        <div class="stat-value" id="expiring-soon">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Waste This Month</div>
+                        <div class="stat-value" id="waste-this-month">0 kg</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Money Saved</div>
+                        <div class="stat-value" id="money-saved">$0</div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-actions">
+                    <div class="action-card">
+                        <h3>Add Food Item</h3>
+                        <form id="add-food-form">
+                            <div class="form-group">
+                                <label for="food-name">Food Name</label>
+                                <input type="text" id="food-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="food-category">Category</label>
+                                <select id="food-category" class="form-control" required>
+                                    <option value="">Select Category</option>
+                                    <option value="fruits">Fruits</option>
+                                    <option value="vegetables">Vegetables</option>
+                                    <option value="dairy">Dairy</option>
+                                    <option value="meat">Meat</option>
+                                    <option value="grains">Grains</option>
+                                    <option value="beverages">Beverages</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="expiry-date">Expiry Date</label>
+                                <input type="date" id="expiry-date" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="quantity">Quantity</label>
+                                <input type="number" id="quantity" class="form-control" min="1" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Food Item</button>
+                        </form>
+                    </div>
+                    
+                    <div class="action-card-m">
+                        <h3>Food Informations Here..</h3>
+                        <div id="recent-activities">
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Food Items Page -->
+            <section id="food-items" class="page">
+                <h2>My Food Items</h2>
+                <div class="food-items" id="food-items-list">
+                    <!-- Food items will be dynamically added here -->
+                </div>
+            </section>
+            
+            <!-- Login Page -->
+            <section id="login" class="page">
+                <div class="form-container">
+                    <h2>Login to Your Account</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" class="form-control" required>
+                            <div class="error-message" id="login-email-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" class="form-control" required>
+                            <div class="error-message" id="login-password-error"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                        <div class="form-footer">
+                            <p>Don't have an account? <a href="#" id="go-to-signup">Sign up here</a></p>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            
+            <!-- Sign Up Page -->
+            <section id="signup" class="page">
+                <div class="form-container">
+                    <h2>Create Your Account</h2>
+                    <form id="signup-form">
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" class="form-control" required>
+                            <div class="error-message" id="signup-name-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" class="form-control" required>
+                            <div class="error-message" id="signup-email-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" class="form-control" required>
+                            <div class="error-message" id="signup-password-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-confirm-password">Confirm Password</label>
+                            <input type="password" id="signup-confirm-password" class="form-control" required>
+                            <div class="error-message" id="signup-confirm-password-error"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+                        <div class="form-footer">
+                            <p>Already have an account? <a href="#" id="go-to-login">Login here</a></p>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 Food Save - Waste Management System. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // API Base URL - Update this to match your backend URL
+        const API_BASE_URL = 'http://localhost:3000/api';
+        
+        // Global variables
+        let user = null;
+        let foodItems = [];
+        let token = localStorage.getItem('token');
+
+        // DOM Elements
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('nav a');
+        const loginBtn = document.getElementById('login-btn');
+        const signupBtn = document.getElementById('signup-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const getStartedBtn = document.getElementById('get-started-btn');
+        const goToSignup = document.getElementById('go-to-signup');
+        const goToLogin = document.getElementById('go-to-login');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const addFoodForm = document.getElementById('add-food-form');
+        const foodItemsList = document.getElementById('food-items-list');
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if user is already logged in
+            if (token) {
+                verifyToken();
+            } else {
+                updateAuthUI();
+            }
+        });
+
+        // Navigation
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update UI based on authentication status
+            updateAuthUI();
+            
+            // Load page-specific data
+            if (pageId === 'dashboard' || pageId === 'food-items') {
+                loadFoodItems();
+                updateDashboardStats();
+            }
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+
+        // Authentication UI
+        function updateAuthUI() {
+            if (user) {
+                loginBtn.style.display = 'none';
+                signupBtn.style.display = 'none';
+                logoutBtn.style.display = 'block';
+                
+                // Show protected pages
+                document.querySelectorAll('nav a[data-page="dashboard"], nav a[data-page="food-items"], nav a[data-page="analytics"]').forEach(link => {
+                    link.style.display = 'block';
+                });
+            } else {
+                loginBtn.style.display = 'block';
+                signupBtn.style.display = 'block';
+                logoutBtn.style.display = 'none';
+                
+                // Hide protected pages and redirect to home if on a protected page
+                const currentPage = document.querySelector('.page.active').id;
+                if (currentPage !== 'home' && currentPage !== 'login' && currentPage !== 'signup') {
+                    showPage('home');
+                }
+                
+                document.querySelectorAll('nav a[data-page="dashboard"], nav a[data-page="food-items"], nav a[data-page="analytics"]').forEach(link => {
+                    link.style.display = 'none';
+                });
+            }
+        }
+
+        // Authentication event handlers
+        loginBtn.addEventListener('click', () => showPage('login'));
+        signupBtn.addEventListener('click', () => showPage('signup'));
+        logoutBtn.addEventListener('click', () => {
+            user = null;
+            token = null;
+            localStorage.removeItem('token');
+            updateAuthUI();
+            showPage('home');
+        });
+        getStartedBtn.addEventListener('click', () => {
+            if (user) {
+                showPage('dashboard');
+            } else {
+                showPage('signup');
+            }
+        });
+        goToSignup.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('signup');
+        });
+        goToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('login');
+        });
+
+        // API Helper Functions
+        async function apiCall(endpoint, options = {}) {
+            const url = `${API_BASE_URL}${endpoint}`;
+            const config = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                },
+                ...options
+            };
+            
+            if (token) {
+                config.headers.Authorization = `Bearer ${token}`;
+            }
+            
+            try {
+                const response = await fetch(url, config);
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'API request failed');
+                }
+                
+                return data;
+            } catch (error) {
+                console.error('API call failed:', error);
+                throw error;
+            }
+        }
+
+        // Token verification
+        async function verifyToken() {
+            try {
+                const data = await apiCall('/verify-token');
+                user = data.user;
+                updateAuthUI();
+            } catch (error) {
+                console.error('Token verification failed:', error);
+                localStorage.removeItem('token');
+                token = null;
+                updateAuthUI();
+            }
+        }
+
+        // Form submissions
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Clear previous errors
+            document.getElementById('login-email-error').style.display = 'none';
+            document.getElementById('login-password-error').style.display = 'none';
+            
+            // Simple validation
+            let isValid = true;
+            
+            if (!email) {
+                document.getElementById('login-email-error').textContent = 'Email is required';
+                document.getElementById('login-email-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!password) {
+                document.getElementById('login-password-error').textContent = 'Password is required';
+                document.getElementById('login-password-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (isValid) {
+                try {
+                    const data = await apiCall('/login', {
+                        method: 'POST',
+                        body: JSON.stringify({ email, password })
+                    });
+                    
+                    user = data.user;
+                    token = data.token;
+                    localStorage.setItem('token', token);
+                    
+                    updateAuthUI();
+                    showPage('dashboard');
+                    
+                    // Reset form
+                    loginForm.reset();
+                } catch (error) {
+                    document.getElementById('login-password-error').textContent = error.message;
+                    document.getElementById('login-password-error').style.display = 'block';
+                }
+            }
+        });
+
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+            
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(error => {
+                error.style.display = 'none';
+            });
+            
+            // Validation
+            let isValid = true;
+            
+            if (!name) {
+                document.getElementById('signup-name-error').textContent = 'Name is required';
+                document.getElementById('signup-name-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!email) {
+                document.getElementById('signup-email-error').textContent = 'Email is required';
+                document.getElementById('signup-email-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!password) {
+                document.getElementById('signup-password-error').textContent = 'Password is required';
+                document.getElementById('signup-password-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (password !== confirmPassword) {
+                document.getElementById('signup-confirm-password-error').textContent = 'Passwords do not match';
+                document.getElementById('signup-confirm-password-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (isValid) {
+                try {
+                    const data = await apiCall('/register', {
+                        method: 'POST',
+                        body: JSON.stringify({ name, email, password })
+                    });
+                    
+                    user = data.user;
+                    token = data.token;
+                    localStorage.setItem('token', token);
+                    
+                    updateAuthUI();
+                    showPage('dashboard');
+                    
+                    // Reset form
+                    signupForm.reset();
+                } catch (error) {
+                    document.getElementById('signup-email-error').textContent = error.message;
+                    document.getElementById('signup-email-error').style.display = 'block';
+                }
+            }
+        });
+
+        // Food Management
+        addFoodForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!user) {
+                showPage('login');
+                return;
+            }
+            
+            const name = document.getElementById('food-name').value;
+            const category = document.getElementById('food-category').value;
+            const expiryDate = document.getElementById('expiry-date').value;
+            const quantity = document.getElementById('quantity').value;
+            
+            try {
+                await apiCall('/food-items', {
+                    method: 'POST',
+                    body: JSON.stringify({ 
+                        name, 
+                        category, 
+                        expiryDate, 
+                        quantity: parseInt(quantity),
+                        userId: user.id
+                    })
+                });
+                
+                // Update UI
+                await loadFoodItems();
+                await updateDashboardStats();
+                
+                // Reset form
+                addFoodForm.reset();
+                
+                // Show success message
+                alert('Food item added successfully!');
+            } catch (error) {
+                alert('Failed to add food item: ' + error.message);
+            }
+        });
+
+        async function loadFoodItems() {
+            if (!user) return;
+            
+            try {
+                const data = await apiCall('/food-items');
+                foodItems = data;
+                
+                // Clear current list
+                foodItemsList.innerHTML = '';
+                
+                // Add food items to the list
+                foodItems.forEach(item => {
+                    const foodCard = document.createElement('div');
+                    foodCard.className = 'food-card';
+                    
+                    const statusClass = item.status === 'expired' ? 'btn-warning' : 
+                                      item.status === 'expiring' ? 'btn-warning' : 'btn-success';
+                    
+                    const statusText = item.status === 'expired' ? 'Expired' : 
+                                     item.status === 'expiring' ? 'Expiring Soon' : 'Good';
+                    
+                    foodCard.innerHTML = `
+                        <div class="food-card-header">
+                            <div class="food-name">${item.name}</div>
+                            <div class="food-category">${item.category}</div>
+                        </div>
+                        <div class="food-card-body">
+                            <div class="food-details">
+                                <div>Expiry: <span class="expiry-date">${formatDate(item.expiryDate)}</span></div>
+                                <div>Qty: ${item.quantity}</div>
+                            </div>
+                            <div class="food-actions">
+                                <button class="btn btn-small ${statusClass}">${statusText}</button>
+                                <button class="btn btn-small btn-primary" onclick="consumeFoodItem('${item._id}')">Consume</button>
+                                <button class="btn btn-small btn-warning" onclick="discardFoodItem('${item._id}')">Discard</button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    foodItemsList.appendChild(foodCard);
+                });
+            } catch (error) {
+                console.error('Failed to load food items:', error);
+            }
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+
+        async function updateDashboardStats() {
+            if (!user) return;
+            
+            try {
+                const stats = await apiCall('/stats');
+                
+                // Update stats
+                document.getElementById('total-items').textContent = stats.totalItems;
+                document.getElementById('expiring-soon').textContent = stats.expiringSoon;
+                document.getElementById('waste-this-month').textContent = `${stats.wasteThisMonth} kg`;
+                document.getElementById('money-saved').textContent = `$${stats.moneySaved}`;
+            } catch (error) {
+                console.error('Failed to load stats:', error);
+            }
+        }
+
+        // Food actions
+        async function consumeFoodItem(id) {
+            if (!user) {
+                showPage('login');
+                return;
+            }
+            
+            try {
+                await apiCall(`/food-items/${id}/consume`, {
+                    method: 'PUT'
+                });
+                
+                await loadFoodItems();
+                await updateDashboardStats();
+                
+                alert('Food item consumed!');
+            } catch (error) {
+                alert('Failed to consume food item: ' + error.message);
+            }
+        }
+
+        async function discardFoodItem(id) {
+            if (!user) {
+                showPage('login');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to discard this food item?')) {
+                try {
+                    await apiCall(`/food-items/${id}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    await loadFoodItems();
+                    await updateDashboardStats();
+                    
+                    alert('Food item discarded!');
+                } catch (error) {
+                    alert('Failed to discard food item: ' + error.message);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

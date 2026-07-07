@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies - CineMax</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Movies Page Specific Styles */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            color: var(--gray-light);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .filters-section {
+            background: var(--secondary-light);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            border: 1px solid var(--gray-dark);
+        }
+
+        .filters-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            align-items: end;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 0.75rem;
+            border: 1px solid var(--gray-dark);
+            border-radius: var(--border-radius);
+            background: var(--secondary);
+            color: var(--light);
+            font-size: 1rem;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.1);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding-left: 2.5rem;
+            width: 100%;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-light);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1rem;
+        }
+
+        .movies-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .results-count {
+            color: var(--gray-light);
+            font-size: 1rem;
+        }
+
+        .sort-options {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .sort-options select {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--gray-dark);
+            border-radius: var(--border-radius);
+            background: var(--secondary);
+            color: var(--light);
+        }
+
+        .view-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .view-btn {
+            padding: 0.5rem;
+            border: 1px solid var(--gray-dark);
+            background: var(--secondary);
+            color: var(--gray-light);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .view-btn.active {
+            background: var(--primary);
+            color: var(--light);
+            border-color: var(--primary);
+        }
+
+        .view-btn:hover {
+            border-color: var(--primary);
+        }
+
+        /* Enhanced Movie Grid */
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .movie-card {
+            background: var(--secondary-light);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--gray-dark);
+            position: relative;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .movie-poster-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .movie-card:hover .movie-poster {
+            transform: scale(1.05);
+        }
+
+        .movie-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.25rem 0.75rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .movie-badge.now-showing {
+            background: var(--success);
+        }
+
+        .movie-badge.coming-soon {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        .movie-badge.ended {
+            background: var(--gray);
+        }
+
+        .movie-info {
+            padding: 1.5rem;
+        }
+
+        .movie-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .movie-genre {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .movie-duration {
+            color: var(--gray-light);
+        }
+
+        .movie-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .rating-stars {
+            color: var(--accent);
+        }
+
+        .rating-value {
+            color: var(--gray-light);
+            font-weight: 600;
+        }
+
+        .movie-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .price-from {
+            color: var(--gray-light);
+            font-size: 0.9rem;
+        }
+
+        .price-amount {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .movie-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-book {
+            flex: 1;
+            padding: 0.75rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-book:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-trailer {
+            padding: 0.75rem;
+            background: transparent;
+            color: var(--light);
+            border: 1px solid var(--gray-dark);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-trailer:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* List View */
+        .movie-list {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .movie-list.active {
+            display: flex;
+        }
+
+        .movie-list-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 1.5rem;
+            background: var(--secondary-light);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            border: 1px solid var(--gray-dark);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .movie-list-item:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .list-poster {
+            width: 120px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+        }
+
+        .list-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .list-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--light);
+            margin-bottom: 0.5rem;
+        }
+
+        .list-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            color: var(--gray-light);
+            font-size: 0.9rem;
+        }
+
+        .list-description {
+            color: var(--gray-light);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .list-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        /* Loading States */
+        .loading-movies {
+            text-align: center;
+            padding: 3rem;
+            grid-column: 1 / -1;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            grid-column: 1 / -1;
+            color: var(--gray-light);
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .pagination-btn {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--gray-dark);
+            background: var(--secondary);
+            color: var(--light);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-numbers {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .page-number {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray-dark);
+            background: var(--secondary);
+            color: var(--light);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 45px;
+            text-align: center;
+        }
+
+        .page-number.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .page-number:hover:not(.active) {
+            border-color: var(--primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .filters-row {
+                grid-template-columns: 1fr;
+            }
+
+            .movies-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .sort-options {
+                justify-content: space-between;
+            }
+
+            .movie-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .movie-list-item {
+                grid-template-columns: 100px 1fr;
+            }
+
+            .list-actions {
+                grid-column: 1 / -1;
+                flex-direction: row;
+                justify-content: flex-start;
+            }
+
+            .pagination {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .pagination-numbers {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .movie-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .movie-list-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .list-poster {
+                justify-self: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">CineMax</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="movies.html" class="active">Movies</a></li>
+                <li><a href="booking.html">Book Tickets</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <!-- Dynamically filled -->
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <h1>Now Showing</h1>
+                <p>Book your tickets for the latest blockbusters and timeless classics</p>
+            </div>
+
+            <!-- Filters Section -->
+            <div class="filters-section">
+                <div class="filters-row">
+                    <div class="filter-group">
+                        <label for="genreFilter">Genre</label>
+                        <select id="genreFilter">
+                            <option value="">All Genres</option>
+                            <option value="action">Action</option>
+                            <option value="adventure">Adventure</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="drama">Drama</option>
+                            <option value="horror">Horror</option>
+                            <option value="sci-fi">Sci-Fi</option>
+                            <option value="thriller">Thriller</option>
+                            <option value="romance">Romance</option>
+                            <option value="fantasy">Fantasy</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="statusFilter">Status</label>
+                        <select id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="now-showing">Now Showing</option>
+                            <option value="coming-soon">Coming Soon</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="ratingFilter">Minimum Rating</label>
+                        <select id="ratingFilter">
+                            <option value="0">Any Rating</option>
+                            <option value="7">7+ Stars</option>
+                            <option value="8">8+ Stars</option>
+                            <option value="9">9+ Stars</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group search-box">
+                        <label for="searchInput">Search Movies</label>
+                        <div class="search-icon">🔍</div>
+                        <input type="text" id="searchInput" placeholder="Search by title, actor, or director...">
+                    </div>
+                </div>
+                
+                <div class="filter-actions">
+                    <button class="btn btn-secondary" onclick="moviesManager.clearFilters()">Clear Filters</button>
+                    <button class="btn btn-primary" onclick="moviesManager.applyFilters()">Apply Filters</button>
+                </div>
+            </div>
+
+            <!-- Movies Controls -->
+            <div class="movies-controls">
+                <div class="results-count" id="resultsCount">Loading movies...</div>
+                
+                <div class="sort-options">
+                    <label for="sortSelect">Sort by:</label>
+                    <select id="sortSelect" onchange="moviesManager.sortMovies()">
+                        <option value="releaseDate">Newest First</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="title">Alphabetical</option>
+                        <option value="duration">Shortest First</option>
+                    </select>
+                    
+                    <div class="view-options">
+                        <button class="view-btn active" id="gridView" onclick="moviesManager.setView('grid')">◼◼</button>
+                        <button class="view-btn" id="listView" onclick="moviesManager.setView('list')">☰</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Movies Grid View -->
+            <div class="movie-grid" id="movieGrid">
+                <div class="loading-movies">
+                    <div class="spinner"></div>
+                    <p>Loading movies...</p>
+                </div>
+            </div>
+
+            <!-- Movies List View -->
+            <div class="movie-list" id="movieList">
+                <!-- List view will be loaded here -->
+            </div>
+
+            <!-- No Results Message -->
+            <div id="noResults" class="no-results hidden">
+                <div>🎬</div>
+                <h3>No movies found</h3>
+                <p>Try adjusting your search or filters</p>
+                <button class="btn btn-primary mt-1" onclick="moviesManager.clearFilters()">Clear All Filters</button>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <button class="pagination-btn" id="prevPage" onclick="moviesManager.previousPage()" disabled>Previous</button>
+                
+                <div class="pagination-numbers" id="pageNumbers">
+                    <!-- Page numbers will be generated here -->
+                </div>
+                
+                <button class="pagination-btn" id="nextPage" onclick="moviesManager.nextPage()">Next</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CineMax</h3>
+                    <p>Experience the magic of cinema with the latest blockbusters</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="movies.html">Movies</a></li>
+                        <li><a href="booking.html">Book Tickets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="cancellation.html">Cancellation Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Movies Management with Embedded JavaScript
+        class MoviesManager {
+            constructor() {
+                this.movies = [];
+                this.filteredMovies = [];
+                this.currentView = 'grid';
+                this.currentPage = 1;
+                this.moviesPerPage = 8;
+                this.currentFilters = {
+                    genre: '',
+                    status: '',
+                    rating: 0,
+                    search: ''
+                };
+                this.currentSort = 'releaseDate';
+                this.init();
+            }
+
+            init() {
+                cinemaSystem.updateUIForAuth();
+                this.loadMovies();
+                this.setupEventListeners();
+            }
+
+            setupEventListeners() {
+                // Search input with debounce
+                let searchTimeout;
+                document.getElementById('searchInput').addEventListener('input', (e) => {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(() => {
+                        this.currentFilters.search = e.target.value;
+                        this.applyFilters();
+                    }, 500);
+                });
+
+                // Genre filter
+                document.getElementById('genreFilter').addEventListener('change', (e) => {
+                    this.currentFilters.genre = e.target.value;
+                    this.applyFilters();
+                });
+
+                // Status filter
+                document.getElementById('statusFilter').addEventListener('change', (e) => {
+                    this.currentFilters.status = e.target.value;
+                    this.applyFilters();
+                });
+
+                // Rating filter
+                document.getElementById('ratingFilter').addEventListener('change', (e) => {
+                    this.currentFilters.rating = parseInt(e.target.value);
+                    this.applyFilters();
+                });
+            }
+
+            async loadMovies() {
+                try {
+                    // Show loading state
+                    this.showLoadingState();
+
+                    // Try to fetch from API first
+                    const response = await fetch('http://localhost:5000/api/movies');
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (data.success) {
+                            this.movies = data.data;
+                            this.applyFilters();
+                            return;
+                        }
+                    }
+                    
+                    // Fallback to demo data
+                    this.loadDemoMovies();
+                    
+                } catch (error) {
+                    console.error('Failed to load movies:', error);
+                    this.loadDemoMovies();
+                }
+            }
+
+            loadDemoMovies() {
+                this.movies = [
+                    {
+                        id: 1,
+                        title: 'Avengers: Endgame',
+                        description: 'The epic conclusion to the Infinity Saga where the Avengers take one final stand against Thanos.',
+                        genre: ['Action', 'Adventure', 'Sci-Fi'],
+                        duration: 181,
+                        rating: 8.4,
+                        poster: 'https://via.placeholder.com/300x450/333/fff?text=Avengers+Endgame',
+                        trailer: '#',
+                        cast: ['Robert Downey Jr.', 'Chris Evans', 'Scarlett Johansson', 'Mark Ruffalo'],
+                        director: 'Anthony Russo, Joe Russo',
+                        releaseDate: '2023-04-26',
+                        status: 'now-showing',
+                        price: { regular: 12, vip: 18 }
+                    },
+                    {
+                        id: 2,
+                        title: 'The Batman',
+                        description: 'The Batman is a 2022 American superhero film based on the DC Comics character Batman.',
+                        genre: ['Action', 'Crime', 'Drama'],
+                        duration: 176,
+                        rating: 7.8,
+                        poster: 'https://via.placeholder.com/300x450/333/fff?text=The+Batman',
+                        trailer: '#',
+                        cast: ['Robert Pattinson', 'Zoë Kravitz', 'Paul Dano', 'Jeffrey Wright'],
+                        director: 'Matt Reeves',
+                        releaseDate: '2024-01-10',
+                        status: 'now-showing',
+                        price: { regular: 12, vip: 18 }
+                    },
+                    {
+                        id: 3,
+                        title: 'Spider-Man: No Way Home',
+                        description: 'Spider-Man seeks the help of Doctor Strange when his secret identity is revealed to the world.',
+                        genre: ['Action', 'Adventure', 'Fantasy'],
+                        duration: 148,
+                        rating: 8.2,
+                        poster: 'https://via.placeholder.com/300x450/333/fff?text=Spider-Man',
+                        trailer: '#',
+                        cast: ['Tom Holland', 'Zendaya', 'Benedict Cumberbatch', 'Jacob Batalon'],
+                        director: 'Jon Watts',
+                        releaseDate: '2023-12-17',
+                        status: 'now-showing',
+                        price: { regular: 12, vip: 18 }
+                    },
+                    {
+                        id: 4,
+                        title: 'Dune',
+                        description: 'Feature adaptation of Frank Herbert\'s science fiction novel about the son of a noble family entrusted with the protection of the most valuable asset in the galaxy.',
+                        genre: ['Adventure', 'Drama', 'Sci-Fi'],
+                        duration: 155,
+                        rating: 8.0,
+                        poster: 'https://via.placeholder.com/300x450/333/fff?text=Dune',
+                        trailer: '#',
+                        cast: ['Timothée Chalamet', 'Rebecca Ferguson', 'Oscar Isaac', 'Josh Brolin'],
+                        director: 'Denis Villeneuve',
+                        releaseDate: '2024-02-14',
+                        status: 'now-showing',
+                        price: { regular: 12, vip: 18 }
+                    },
+                    {
+                        id: 5,
+                        title: 'Top Gun: Maverick',
+                        description: 'After thirty years, Maverick is still pushing the envelope as a top naval aviator, but must confront ghosts of his past when he leads TOP GUN\'s elite graduates on a mission.',
+                        genre: ['Action', 'Drama'],
+                        duration: 130,
+                        rating: 8.6,
+                        poster: 'https://via.placeholder.com/300x450/333/fff?text=Top+Gun',
+                        trailer: '#',
+                        cast: ['Tom Cruise', 'Miles Teller', 'Jennifer Connelly', 'Jon Hamm'],
+                        director: 'Joseph Kosinski',
+                        releaseDate: '2024-03-01',
+                        status: 'now-showing',
+                        price: { regular: 12, vip: 18 }
+                    },
+                    {
+                        id: 6,
+                        title: 'Black Panther: Wakanda Forever',
+                        description: 'The people of Wakanda fight to protect their home from intervening world powers as they mourn the death of King T\'Challa.',
+                        genre: ['Action', 'Adventure', 'Drama'],
+                        duration: 161,
+                        rating: 7.2,
+                        poster: 'https://via.placeholder.com/300x450/333/fff?text=Black+Panther',
+                        trailer: '#',
+                        cast: ['Letitia Wright', 'Lupita Nyong\'o', 'Danai Gurira', 'Winston Duke'],
+                        director: 'Ryan Coogler',
+                        releaseDate: '2024-01-25',
+                        status: 'now-showing',
+                        price: { regular: 12, vip: 18 }
+                    },
+                    {
+                        id: 7,
+                        title: 'The Matrix Resurrections',
+                        description: 'Return to a world of two realities: one, everyday life; the other, what lies behind it. To find out if his reality is a construct, Mr. Anderson must choose to follow the white rabbit once more.',
+                        genre: ['Action', 'Sci-Fi'],
+                        duration: 148,
+                        rating: 5.7,
+                        poster: 'https://via.placeholder.com/300x450/333/fff?text=Matrix',
+                        trailer: '#',
+                        cast: ['Keanu Reeves', 'Carrie-Anne Moss', 'Yahya Abdul-Mateen II', 'Jonathan Groff'],
+                        director: 'Lana Wachowski',
+                        releaseDate: '2024-04-05',
+                        status: 'coming-soon',
+                        price: { regular: 12, vip: 18 }
+                    },
+                    {
+                        id: 8,
+                        title: 'Avatar: The Way of Water',
+                        description: 'Jake Sully lives with his newfound family formed on the planet of Pandora. Once a familiar threat returns to finish what was previously started, Jake must work with Neytiri and the army of the Na\'vi race to protect their planet.',
+                        genre: ['Action', 'Adventure', 'Fantasy'],
+                        duration: 192,
+                        rating: 7.8,
+                        poster: 'https://via.placeholder.com/300x450/333/fff?text=Avatar',
+                        trailer: '#',
+                        cast: ['Sam Worthington', 'Zoe Saldana', 'Sigourney Weaver', 'Stephen Lang'],
+                        director: 'James Cameron',
+                        releaseDate: '2024-05-12',
+                        status: 'coming-soon',
+                        price: { regular: 15, vip: 22 }
+                    }
+                ];
+                
+                this.applyFilters();
+            }
+
+            applyFilters() {
+                this.filteredMovies = this.movies.filter(movie => {
+                    // Genre filter
+                    if (this.currentFilters.genre && !movie.genre.some(g => 
+                        g.toLowerCase().includes(this.currentFilters.genre.toLowerCase()))) {
+                        return false;
+                    }
+
+                    // Status filter
+                    if (this.currentFilters.status && movie.status !== this.currentFilters.status) {
+                        return false;
+                    }
+
+                    // Rating filter
+                    if (this.currentFilters.rating > 0 && movie.rating < this.currentFilters.rating) {
+                        return false;
+                    }
+
+                    // Search filter
+                    if (this.currentFilters.search) {
+                        const searchTerm = this.currentFilters.search.toLowerCase();
+                        const searchableText = [
+                            movie.title,
+                            movie.description,
+                            ...movie.cast,
+                            movie.director,
+                            ...movie.genre
+                        ].join(' ').toLowerCase();
+                        
+                        if (!searchableText.includes(searchTerm)) {
+                            return false;
+                        }
+                    }
+
+                    return true;
+                });
+
+                this.sortMovies();
+                this.currentPage = 1;
+                this.displayMovies();
+            }
+
+            clearFilters() {
+                document.getElementById('genreFilter').value = '';
+                document.getElementById('statusFilter').value = '';
+                document.getElementById('ratingFilter').value = '0';
+                document.getElementById('searchInput').value = '';
+                
+                this.currentFilters = {
+                    genre: '',
+                    status: '',
+                    rating: 0,
+                    search: ''
+                };
+                
+                this.applyFilters();
+            }
+
+            sortMovies() {
+                const sortBy = document.getElementById('sortSelect').value;
+                this.currentSort = sortBy;
+
+                this.filteredMovies.sort((a, b) => {
+                    switch (sortBy) {
+                        case 'rating':
+                            return b.rating - a.rating;
+                        case 'title':
+                            return a.title.localeCompare(b.title);
+                        case 'duration':
+                            return a.duration - b.duration;
+                        case 'releaseDate':
+                        default:
+                            return new Date(b.releaseDate) - new Date(a.releaseDate);
+                    }
+                });
+
+                this.displayMovies();
+            }
+
+            setView(view) {
+                this.currentView = view;
+                
+                // Update view buttons
+                document.getElementById('gridView').classList.toggle('active', view === 'grid');
+                document.getElementById('listView').classList.toggle('active', view === 'list');
+                
+                // Show/hide views
+                document.getElementById('movieGrid').classList.toggle('hidden', view !== 'grid');
+                document.getElementById('movieList').classList.toggle('hidden', view !== 'list');
+                document.getElementById('movieList').classList.toggle('active', view === 'list');
+                
+                this.displayMovies();
+            }
+
+            displayMovies() {
+                const startIndex = (this.currentPage - 1) * this.moviesPerPage;
+                const endIndex = startIndex + this.moviesPerPage;
+                const moviesToShow = this.filteredMovies.slice(startIndex, endIndex);
+
+                // Update results count
+                document.getElementById('resultsCount').textContent = 
+                    `Showing ${startIndex + 1}-${Math.min(endIndex, this.filteredMovies.length)} of ${this.filteredMovies.length} movies`;
+
+                // Show/hide no results message
+                document.getElementById('noResults').classList.toggle('hidden', this.filteredMovies.length > 0);
+
+                if (this.currentView === 'grid') {
+                    this.displayGridView(moviesToShow);
+                } else {
+                    this.displayListView(moviesToShow);
+                }
+
+                this.updatePagination();
+            }
+
+            displayGridView(movies) {
+                const grid = document.getElementById('movieGrid');
+                
+                if (movies.length === 0) {
+                    grid.innerHTML = '';
+                    return;
+                }
+
+                grid.innerHTML = movies.map(movie => `
+                    <div class="movie-card" onclick="moviesManager.selectMovie(${movie.id})">
+                        <div class="movie-poster-container">
+                            <img src="${movie.poster}" alt="${movie.title}" class="movie-poster"
+                                 onerror="this.src='https://via.placeholder.com/300x450/333/fff?text=No+Image'">
+                            <div class="movie-badge ${movie.status}">
+                                ${movie.status === 'now-showing' ? 'Now Showing' : 
+                                  movie.status === 'coming-soon' ? 'Coming Soon' : 'Ended'}
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3 class="movie-title">${movie.title}</h3>
+                            <div class="movie-meta">
+                                <span class="movie-genre">${movie.genre.join(', ')}</span>
+                                <span class="movie-duration">${movie.duration} min</span>
+                            </div>
+                            <div class="movie-rating">
+                                <span class="rating-stars">${this.generateStarRating(movie.rating)}</span>
+                                <span class="rating-value">${movie.rating}/10</span>
+                            </div>
+                            <div class="movie-price">
+                                <span class="price-from">From</span>
+                                <span class="price-amount">$${movie.price.regular}</span>
+                            </div>
+                            <div class="movie-actions">
+                                <button class="btn-book" onclick="event.stopPropagation(); moviesManager.selectMovie(${movie.id})">
+                                    Book Now
+                                </button>
+                                <button class="btn-trailer" onclick="event.stopPropagation(); moviesManager.watchTrailer('${movie.trailer}')">
+                                    Trailer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            displayListView(movies) {
+                const list = document.getElementById('movieList');
+                
+                if (movies.length === 0) {
+                    list.innerHTML = '';
+                    return;
+                }
+
+                list.innerHTML = movies.map(movie => `
+                    <div class="movie-list-item" onclick="moviesManager.selectMovie(${movie.id})">
+                        <img src="${movie.poster}" alt="${movie.title}" class="list-poster"
+                             onerror="this.src='https://via.placeholder.com/120x160/333/fff?text=No+Image'">
+                        <div class="list-info">
+                            <h3 class="list-title">${movie.title}</h3>
+                            <div class="list-meta">
+                                <span>${movie.genre.join(', ')}</span>
+                                <span>${movie.duration} min</span>
+                                <span>${this.generateStarRating(movie.rating)} ${movie.rating}/10</span>
+                            </div>
+                            <p class="list-description">${movie.description}</p>
+                        </div>
+                        <div class="list-actions">
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); moviesManager.selectMovie(${movie.id})">
+                                Book Tickets
+                            </button>
+                            <button class="btn btn-secondary" onclick="event.stopPropagation(); moviesManager.watchTrailer('${movie.trailer}')">
+                                Watch Trailer
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            generateStarRating(rating) {
+                const fullStars = Math.floor(rating / 2);
+                const halfStar = rating % 2 >= 1;
+                const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+                
+                return '★'.repeat(fullStars) + (halfStar ? '½' : '') + '☆'.repeat(emptyStars);
+            }
+
+            updatePagination() {
+                const totalPages = Math.ceil(this.filteredMovies.length / this.moviesPerPage);
+                const pagination = document.getElementById('pagination');
+                const pageNumbers = document.getElementById('pageNumbers');
+                const prevBtn = document.getElementById('prevPage');
+                const nextBtn = document.getElementById('nextPage');
+
+                // Show/hide pagination
+                pagination.classList.toggle('hidden', totalPages <= 1);
+
+                // Update previous/next buttons
+                prevBtn.disabled = this.currentPage === 1;
+                nextBtn.disabled = this.currentPage === totalPages;
+
+                // Generate page numbers
+                pageNumbers.innerHTML = '';
+                for (let i = 1; i <= totalPages; i++) {
+                    const pageBtn = document.createElement('button');
+                    pageBtn.className = `page-number ${i === this.currentPage ? 'active' : ''}`;
+                    pageBtn.textContent = i;
+                    pageBtn.onclick = () => this.goToPage(i);
+                    pageNumbers.appendChild(pageBtn);
+                }
+            }
+
+            goToPage(page) {
+                this.currentPage = page;
+                this.displayMovies();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            previousPage() {
+                if (this.currentPage > 1) {
+                    this.goToPage(this.currentPage - 1);
+                }
+            }
+
+            nextPage() {
+                const totalPages = Math.ceil(this.filteredMovies.length / this.moviesPerPage);
+                if (this.currentPage < totalPages) {
+                    this.goToPage(this.currentPage + 1);
+                }
+            }
+
+            selectMovie(movieId) {
+                if (!cinemaSystem.currentUser) {
+                    cinemaSystem.showNotification('Please login to book tickets', 'warning');
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1500);
+                    return;
+                }
+
+                const movie = this.movies.find(m => m.id === movieId);
+                if (movie && movie.status === 'now-showing') {
+                    localStorage.setItem('selectedMovie', movieId.toString());
+                    window.location.href = 'seats.html';
+                } else if (movie && movie.status === 'coming-soon') {
+                    cinemaSystem.showNotification('This movie is coming soon!', 'info');
+                } else {
+                    cinemaSystem.showNotification('Movie not available for booking', 'error');
+                }
+            }
+
+            watchTrailer(trailerUrl) {
+                cinemaSystem.showNotification('Trailer feature coming soon!', 'info');
+                // In a real implementation, this would open a modal with the trailer
+            }
+
+            showLoadingState() {
+                document.getElementById('movieGrid').innerHTML = `
+                    <div class="loading-movies">
+                        <div class="spinner"></div>
+                        <p>Loading movies...</p>
+                    </div>
+                `;
+                document.getElementById('resultsCount').textContent = 'Loading movies...';
+            }
+        }
+
+        // Initialize movies manager
+        const moviesManager = new MoviesManager();
+    </script>
+</body>
+</html>

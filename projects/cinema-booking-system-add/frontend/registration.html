@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - CineMax</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Registration Page Specific Styles */
+        .registration-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 2rem 0;
+        }
+
+        .registration-card {
+            background: var(--secondary-light);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--gray-dark);
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .registration-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .registration-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .registration-header h2 {
+            color: var(--light);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .registration-header p {
+            color: var(--gray-light);
+            font-size: 1rem;
+        }
+
+        /* Form Styles */
+        .registration-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .form-label .required {
+            color: var(--danger);
+            font-size: 1.2rem;
+        }
+
+        .form-input {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray-dark);
+            border-radius: var(--border-radius);
+            background: var(--secondary);
+            color: var(--light);
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+        }
+
+        .form-input.success {
+            border-color: var(--success);
+            box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-light);
+        }
+
+        .input-icon.success {
+            color: var(--success);
+        }
+
+        .input-icon.error {
+            color: var(--danger);
+        }
+
+        .password-toggle {
+            background: none;
+            border: none;
+            color: var(--gray-light);
+            cursor: pointer;
+            padding: 0.25rem;
+            position: absolute;
+            right: 2.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: var(--transition);
+        }
+
+        .password-toggle:hover {
+            color: var(--light);
+        }
+
+        .form-hint {
+            font-size: 0.8rem;
+            color: var(--gray-light);
+            margin-top: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .form-hint.error {
+            color: var(--danger);
+        }
+
+        .form-hint.success {
+            color: var(--success);
+        }
+
+        .password-strength {
+            margin-top: 0.5rem;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: var(--gray-dark);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 0.25rem;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-weak .strength-fill {
+            background: var(--danger);
+            width: 33%;
+        }
+
+        .strength-medium .strength-fill {
+            background: var(--warning);
+            width: 66%;
+        }
+
+        .strength-strong .strength-fill {
+            background: var(--success);
+            width: 100%;
+        }
+
+        .strength-text {
+            font-size: 0.8rem;
+            color: var(--gray-light);
+        }
+
+        .strength-weak .strength-text {
+            color: var(--danger);
+        }
+
+        .strength-medium .strength-text {
+            color: var(--warning);
+        }
+
+        .strength-strong .strength-text {
+            color: var(--success);
+        }
+
+        /* Terms and Conditions */
+        .terms-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .terms-checkbox {
+            margin-top: 0.25rem;
+        }
+
+        .terms-label {
+            font-size: 0.9rem;
+            color: var(--gray-light);
+            line-height: 1.4;
+        }
+
+        .terms-label a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .terms-label a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .submit-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .submit-btn.loading {
+            color: transparent;
+        }
+
+        .submit-btn.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Alternative Registration */
+        .alternative-registration {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-dark);
+        }
+
+        .alternative-registration p {
+            color: var(--gray-light);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-dark);
+            background: var(--secondary);
+            color: var(--light);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary);
+            background: rgba(229, 9, 20, 0.1);
+        }
+
+        .social-btn.google {
+            border-color: #DB4437;
+        }
+
+        .social-btn.google:hover {
+            background: rgba(219, 68, 55, 0.1);
+        }
+
+        .social-btn.facebook {
+            border-color: #4267B2;
+        }
+
+        .social-btn.facebook:hover {
+            background: rgba(66, 103, 178, 0.1);
+        }
+
+        /* Login Link */
+        .login-link {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--gray-light);
+        }
+
+        .login-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .login-link a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        /* Progress Steps */
+        .registration-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .registration-progress::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gray-dark);
+            z-index: 1;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--gray-dark);
+            color: var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .progress-step.active .step-number {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2);
+        }
+
+        .progress-step.completed .step-number {
+            background: var(--success);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.8rem;
+            color: var(--gray-light);
+            text-align: center;
+        }
+
+        .progress-step.active .step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .progress-step.completed .step-label {
+            color: var(--success);
+        }
+
+        /* Form Steps */
+        .form-step {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .step-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-next,
+        .btn-prev {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-dark);
+            background: var(--secondary);
+            color: var(--light);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .btn-next {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .btn-next:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-prev:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: rgba(229, 9, 20, 0.1);
+        }
+
+        /* Success State */
+        .registration-success {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+
+        .registration-success.active {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 1rem;
+            animation: bounce 0.6s ease;
+        }
+
+        .success-title {
+            color: var(--light);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-message {
+            color: var(--gray-light);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .registration-card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .social-buttons {
+                flex-direction: column;
+            }
+
+            .step-actions {
+                flex-direction: column;
+            }
+
+            .registration-progress {
+                flex-wrap: wrap;
+                gap: 1rem;
+                justify-content: center;
+            }
+
+            .registration-progress::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .registration-card {
+                padding: 1.5rem;
+            }
+
+            .registration-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .form-input {
+                padding: 0.65rem 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">CineMax</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="movies.html">Movies</a></li>
+                <li><a href="registration.html" class="active">Register</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="registration.html" class="btn btn-primary">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="registration-container">
+                <div class="registration-card">
+                    <!-- Progress Steps -->
+                    <div class="registration-progress">
+                        <div class="progress-step completed" id="step1">
+                            <div class="step-number">1</div>
+                            <span class="step-label">Personal Info</span>
+                        </div>
+                        <div class="progress-step active" id="step2">
+                            <div class="step-number">2</div>
+                            <span class="step-label">Account Details</span>
+                        </div>
+                        <div class="progress-step" id="step3">
+                            <div class="step-number">3</div>
+                            <span class="step-label">Complete</span>
+                        </div>
+                    </div>
+
+                    <!-- Registration Header -->
+                    <div class="registration-header">
+                        <h2>Create Your Account</h2>
+                        <p>Join CineMax and start your cinematic journey</p>
+                    </div>
+
+                    <!-- Registration Form -->
+                    <form class="registration-form" id="registrationForm">
+                        <!-- Step 1: Personal Information -->
+                        <div class="form-step active" id="step1Form">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Full Name
+                                    <span class="required">*</span>
+                                </label>
+                                <input type="text" 
+                                       class="form-input" 
+                                       id="fullName" 
+                                       name="fullName" 
+                                       required 
+                                       placeholder="Enter your full name">
+                                <div class="form-hint" id="nameHint"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Email Address
+                                    <span class="required">*</span>
+                                </label>
+                                <div class="input-with-icon">
+                                    <input type="email" 
+                                           class="form-input" 
+                                           id="email" 
+                                           name="email" 
+                                           required 
+                                           placeholder="your@email.com">
+                                    <div class="input-icon" id="emailIcon"></div>
+                                </div>
+                                <div class="form-hint" id="emailHint"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Phone Number
+                                    <span class="required">*</span>
+                                </label>
+                                <div class="input-with-icon">
+                                    <input type="tel" 
+                                           class="form-input" 
+                                           id="phone" 
+                                           name="phone" 
+                                           required 
+                                           placeholder="+1 (555) 123-4567">
+                                    <div class="input-icon" id="phoneIcon"></div>
+                                </div>
+                                <div class="form-hint" id="phoneHint"></div>
+                            </div>
+
+                            <div class="step-actions">
+                                <button type="button" class="btn-next" onclick="registrationManager.nextStep()">
+                                    Continue
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Account Details -->
+                        <div class="form-step" id="step2Form">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Password
+                                    <span class="required">*</span>
+                                </label>
+                                <div class="input-with-icon">
+                                    <input type="password" 
+                                           class="form-input" 
+                                           id="password" 
+                                           name="password" 
+                                           required 
+                                           placeholder="Create a strong password">
+                                    <button type="button" class="password-toggle" id="passwordToggle">
+                                        👁️
+                                    </button>
+                                    <div class="input-icon" id="passwordIcon"></div>
+                                </div>
+                                <div class="password-strength" id="passwordStrength">
+                                    <div class="strength-bar">
+                                        <div class="strength-fill"></div>
+                                    </div>
+                                    <div class="strength-text">Password strength</div>
+                                </div>
+                                <div class="form-hint" id="passwordHint">
+                                    Must be at least 8 characters with uppercase, lowercase, number, and special character
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Confirm Password
+                                    <span class="required">*</span>
+                                </label>
+                                <div class="input-with-icon">
+                                    <input type="password" 
+                                           class="form-input" 
+                                           id="confirmPassword" 
+                                           name="confirmPassword" 
+                                           required 
+                                           placeholder="Confirm your password">
+                                    <button type="button" class="password-toggle" id="confirmPasswordToggle">
+                                        👁️
+                                    </button>
+                                    <div class="input-icon" id="confirmPasswordIcon"></div>
+                                </div>
+                                <div class="form-hint" id="confirmPasswordHint"></div>
+                            </div>
+
+                            <div class="terms-group">
+                                <input type="checkbox" 
+                                       class="terms-checkbox" 
+                                       id="terms" 
+                                       name="terms" 
+                                       required>
+                                <label class="terms-label" for="terms">
+                                    I agree to the <a href="terms.html" target="_blank">Terms of Service</a> 
+                                    and <a href="privacy.html" target="_blank">Privacy Policy</a>. 
+                                    I understand that my data will be used in accordance with CineMax's privacy policy.
+                                </label>
+                            </div>
+
+                            <div class="form-hint" id="termsHint"></div>
+
+                            <div class="step-actions">
+                                <button type="button" class="btn-prev" onclick="registrationManager.previousStep()">
+                                    Back
+                                </button>
+                                <button type="submit" class="submit-btn" id="submitBtn">
+                                    Create Account
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Step 3: Success Message -->
+                    <div class="registration-success" id="step3Form">
+                        <div class="success-icon">✅</div>
+                        <h3 class="success-title">Account Created Successfully!</h3>
+                        <p class="success-message">
+                            Welcome to CineMax! Your account has been created successfully. 
+                            You can now book tickets and enjoy exclusive member benefits.
+                        </p>
+                        <button class="btn btn-primary" onclick="registrationManager.redirectToDashboard()">
+                            Go to Dashboard
+                        </button>
+                    </div>
+
+                    <!-- Alternative Registration -->
+                    <div class="alternative-registration">
+                        <p>Or register with</p>
+                        <div class="social-buttons">
+                            <button class="social-btn google" onclick="registrationManager.socialLogin('google')">
+                                <span>🔍</span>
+                                Google
+                            </button>
+                            <button class="social-btn facebook" onclick="registrationManager.socialLogin('facebook')">
+                                <span>👤</span>
+                                Facebook
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Login Link -->
+                    <div class="login-link">
+                        Already have an account? <a href="login.html">Login here</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CineMax</h3>
+                    <p>Your premier destination for movie entertainment</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="movies.html">Now Showing</a></li>
+                        <li><a href="coming-soon.html">Coming Soon</a></li>
+                        <li><a href="theaters.html">Theaters</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="cancellation.html">Cancellation</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Registration Management with Embedded JavaScript
+        class RegistrationManager {
+            constructor() {
+                this.currentStep = 1;
+                this.formData = {};
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.updateProgress();
+            }
+
+            setupEventListeners() {
+                // Real-time validation
+                document.getElementById('fullName').addEventListener('input', (e) => {
+                    this.validateName(e.target.value);
+                });
+
+                document.getElementById('email').addEventListener('input', (e) => {
+                    this.validateEmail(e.target.value);
+                });
+
+                document.getElementById('phone').addEventListener('input', (e) => {
+                    this.validatePhone(e.target.value);
+                });
+
+                document.getElementById('password').addEventListener('input', (e) => {
+                    this.validatePassword(e.target.value);
+                    this.checkPasswordMatch();
+                });
+
+                document.getElementById('confirmPassword').addEventListener('input', (e) => {
+                    this.checkPasswordMatch();
+                });
+
+                document.getElementById('terms').addEventListener('change', (e) => {
+                    this.validateTerms(e.target.checked);
+                });
+
+                // Password toggle
+                document.getElementById('passwordToggle').addEventListener('click', () => {
+                    this.togglePasswordVisibility('password', 'passwordToggle');
+                });
+
+                document.getElementById('confirmPasswordToggle').addEventListener('click', () => {
+                    this.togglePasswordVisibility('confirmPassword', 'confirmPasswordToggle');
+                });
+
+                // Form submission
+                document.getElementById('registrationForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.submitForm();
+                });
+            }
+
+            // Step Navigation
+            nextStep() {
+                if (this.validateStep1()) {
+                    this.currentStep = 2;
+                    this.updateProgress();
+                    this.showStep(2);
+                }
+            }
+
+            previousStep() {
+                this.currentStep = 1;
+                this.updateProgress();
+                this.showStep(1);
+            }
+
+            updateProgress() {
+                // Update step indicators
+                for (let i = 1; i <= 3; i++) {
+                    const stepElement = document.getElementById(`step${i}`);
+                    if (i < this.currentStep) {
+                        stepElement.classList.add('completed');
+                        stepElement.classList.remove('active');
+                    } else if (i === this.currentStep) {
+                        stepElement.classList.add('active');
+                        stepElement.classList.remove('completed');
+                    } else {
+                        stepElement.classList.remove('active', 'completed');
+                    }
+                }
+            }
+
+            showStep(stepNumber) {
+                // Hide all steps
+                document.querySelectorAll('.form-step').forEach(step => {
+                    step.classList.remove('active');
+                });
+                
+                // Show current step
+                document.getElementById(`step${stepNumber}Form`).classList.add('active');
+            }
+
+            // Validation Methods
+            validateStep1() {
+                const nameValid = this.validateName(document.getElementById('fullName').value);
+                const emailValid = this.validateEmail(document.getElementById('email').value);
+                const phoneValid = this.validatePhone(document.getElementById('phone').value);
+
+                return nameValid && emailValid && phoneValid;
+            }
+
+            validateName(name) {
+                const nameHint = document.getElementById('nameHint');
+                const nameInput = document.getElementById('fullName');
+
+                if (!name.trim()) {
+                    this.showError(nameInput, nameHint, 'Please enter your full name');
+                    return false;
+                }
+
+                if (name.trim().length < 2) {
+                    this.showError(nameInput, nameHint, 'Name must be at least 2 characters long');
+                    return false;
+                }
+
+                if (!/^[a-zA-Z\s]{2,50}$/.test(name.trim())) {
+                    this.showError(nameInput, nameHint, 'Name can only contain letters and spaces');
+                    return false;
+                }
+
+                this.showSuccess(nameInput, nameHint, 'Name looks good!');
+                this.formData.name = name.trim();
+                return true;
+            }
+
+            validateEmail(email) {
+                const emailHint = document.getElementById('emailHint');
+                const emailIcon = document.getElementById('emailIcon');
+                const emailInput = document.getElementById('email');
+
+                if (!email.trim()) {
+                    this.showError(emailInput, emailHint, 'Please enter your email address');
+                    emailIcon.textContent = '❌';
+                    return false;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    this.showError(emailInput, emailHint, 'Please enter a valid email address');
+                    emailIcon.textContent = '❌';
+                    return false;
+                }
+
+                // Check if email is already registered (simulated)
+                const registeredEmails = ['existing@example.com', 'taken@email.com'];
+                if (registeredEmails.includes(email.toLowerCase())) {
+                    this.showError(emailInput, emailHint, 'This email is already registered');
+                    emailIcon.textContent = '❌';
+                    return false;
+                }
+
+                this.showSuccess(emailInput, emailHint, 'Email is available!');
+                emailIcon.textContent = '✅';
+                emailIcon.classList.add('success');
+                this.formData.email = email.trim();
+                return true;
+            }
+
+            validatePhone(phone) {
+                const phoneHint = document.getElementById('phoneHint');
+                const phoneIcon = document.getElementById('phoneIcon');
+                const phoneInput = document.getElementById('phone');
+
+                if (!phone.trim()) {
+                    this.showError(phoneInput, phoneHint, 'Please enter your phone number');
+                    phoneIcon.textContent = '❌';
+                    return false;
+                }
+
+                // Basic phone validation (allows international format)
+                const phoneRegex = /^\+?[\d\s-()]{10,}$/;
+                if (!phoneRegex.test(phone)) {
+                    this.showError(phoneInput, phoneHint, 'Please enter a valid phone number');
+                    phoneIcon.textContent = '❌';
+                    return false;
+                }
+
+                this.showSuccess(phoneInput, phoneHint, 'Phone number looks good!');
+                phoneIcon.textContent = '✅';
+                phoneIcon.classList.add('success');
+                this.formData.phone = phone.trim();
+                return true;
+            }
+
+            validatePassword(password) {
+                const passwordHint = document.getElementById('passwordHint');
+                const passwordIcon = document.getElementById('passwordIcon');
+                const passwordInput = document.getElementById('password');
+                const strengthElement = document.getElementById('passwordStrength');
+
+                if (!password) {
+                    this.showError(passwordInput, passwordHint, 'Please enter a password');
+                    passwordIcon.textContent = '❌';
+                    this.updatePasswordStrength(0);
+                    return false;
+                }
+
+                // Password strength criteria
+                const hasMinLength = password.length >= 8;
+                const hasUpperCase = /[A-Z]/.test(password);
+                const hasLowerCase = /[a-z]/.test(password);
+                const hasNumbers = /\d/.test(password);
+                const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+
+                const strength = [hasMinLength, hasUpperCase, hasLowerCase, hasNumbers, hasSpecialChar]
+                    .filter(Boolean).length;
+
+                this.updatePasswordStrength(strength);
+
+                if (strength < 3) {
+                    this.showError(passwordInput, passwordHint, 'Password is too weak');
+                    passwordIcon.textContent = '❌';
+                    return false;
+                }
+
+                if (strength < 5) {
+                    this.showWarning(passwordInput, passwordHint, 'Password could be stronger');
+                    passwordIcon.textContent = '⚠️';
+                    this.formData.password = password;
+                    return true;
+                }
+
+                this.showSuccess(passwordInput, passwordHint, 'Strong password!');
+                passwordIcon.textContent = '✅';
+                passwordIcon.classList.add('success');
+                this.formData.password = password;
+                return true;
+            }
+
+            updatePasswordStrength(strength) {
+                const strengthElement = document.getElementById('passwordStrength');
+                const strengthText = strengthElement.querySelector('.strength-text');
+                
+                strengthElement.className = 'password-strength';
+                
+                if (strength === 0) {
+                    strengthText.textContent = 'Enter a password';
+                } else if (strength <= 2) {
+                    strengthElement.classList.add('strength-weak');
+                    strengthText.textContent = 'Weak password';
+                } else if (strength <= 4) {
+                    strengthElement.classList.add('strength-medium');
+                    strengthText.textContent = 'Medium strength';
+                } else {
+                    strengthElement.classList.add('strength-strong');
+                    strengthText.textContent = 'Strong password';
+                }
+            }
+
+            checkPasswordMatch() {
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const confirmHint = document.getElementById('confirmPasswordHint');
+                const confirmIcon = document.getElementById('confirmPasswordIcon');
+                const confirmInput = document.getElementById('confirmPassword');
+
+                if (!confirmPassword) {
+                    this.showNeutral(confirmInput, confirmHint, 'Please confirm your password');
+                    confirmIcon.textContent = '';
+                    return false;
+                }
+
+                if (password !== confirmPassword) {
+                    this.showError(confirmInput, confirmHint, 'Passwords do not match');
+                    confirmIcon.textContent = '❌';
+                    return false;
+                }
+
+                if (password && confirmPassword && password === confirmPassword) {
+                    this.showSuccess(confirmInput, confirmHint, 'Passwords match!');
+                    confirmIcon.textContent = '✅';
+                    confirmIcon.classList.add('success');
+                    return true;
+                }
+
+                return false;
+            }
+
+            validateTerms(accepted) {
+                const termsHint = document.getElementById('termsHint');
+                
+                if (!accepted) {
+                    this.showError(null, termsHint, 'You must accept the terms and conditions');
+                    return false;
+                }
+
+                this.showSuccess(null, termsHint, '');
+                return true;
+            }
+
+            // UI Helper Methods
+            showError(input, hint, message) {
+                if (input) {
+                    input.classList.remove('success');
+                    input.classList.add('error');
+                }
+                hint.textContent = message;
+                hint.className = 'form-hint error';
+            }
+
+            showWarning(input, hint, message) {
+                if (input) {
+                    input.classList.remove('error', 'success');
+                }
+                hint.textContent = message;
+                hint.className = 'form-hint';
+            }
+
+            showSuccess(input, hint, message) {
+                if (input) {
+                    input.classList.remove('error');
+                    input.classList.add('success');
+                }
+                hint.textContent = message;
+                hint.className = 'form-hint success';
+            }
+
+            showNeutral(input, hint, message) {
+                if (input) {
+                    input.classList.remove('error', 'success');
+                }
+                hint.textContent = message;
+                hint.className = 'form-hint';
+            }
+
+            togglePasswordVisibility(fieldId, toggleId) {
+                const field = document.getElementById(fieldId);
+                const toggle = document.getElementById(toggleId);
+                
+                if (field.type === 'password') {
+                    field.type = 'text';
+                    toggle.textContent = '🔒';
+                } else {
+                    field.type = 'password';
+                    toggle.textContent = '👁️';
+                }
+            }
+
+            // Form Submission
+            async submitForm() {
+                if (!this.validateStep1()) {
+                    this.currentStep = 1;
+                    this.updateProgress();
+                    this.showStep(1);
+                    cinemaSystem.showNotification('Please fix the errors in step 1', 'error');
+                    return;
+                }
+
+                const passwordValid = this.validatePassword(this.formData.password);
+                const passwordMatch = this.checkPasswordMatch();
+                const termsValid = this.validateTerms(document.getElementById('terms').checked);
+
+                if (!passwordValid || !passwordMatch || !termsValid) {
+                    cinemaSystem.showNotification('Please fix the errors in step 2', 'error');
+                    return;
+                }
+
+                // Show loading state
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = true;
+                submitBtn.classList.add('loading');
+
+                try {
+                    // Simulate API call
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+
+                    // Register user
+                    await cinemaSystem.register(this.formData);
+
+                    // Show success step
+                    this.currentStep = 3;
+                    this.updateProgress();
+                    this.showStep(3);
+                    document.getElementById('step3Form').classList.add('active');
+
+                    cinemaSystem.showNotification('Account created successfully!', 'success');
+
+                } catch (error) {
+                    console.error('Registration error:', error);
+                    cinemaSystem.showNotification('Registration failed. Please try again.', 'error');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('loading');
+                }
+            }
+
+            // Social Login
+            socialLogin(provider) {
+                cinemaSystem.showNotification(`${provider} login coming soon!`, 'info');
+                // In a real implementation, this would redirect to OAuth flow
+            }
+
+            // Redirect after success
+            redirectToDashboard() {
+                window.location.href = 'dashboard.html';
+            }
+        }
+
+        // Initialize registration manager
+        const registrationManager = new RegistrationManager();
+    </script>
+</body>
+</html>

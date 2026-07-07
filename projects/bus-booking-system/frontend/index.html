@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Seat Booking System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🚌 BusBooking</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link" id="home-link">Home</a>
+                <a href="#" class="nav-link" id="bookings-link">My Bookings</a>
+                <a href="#" class="nav-link" id="dashboard-link" style="display:none;">Dashboard</a>
+                <a href="#" class="nav-link" id="login-link">Login</a>
+                <a href="#" class="nav-link" id="register-link">Register</a>
+                <a href="#" class="nav-link" id="logout-link" style="display:none;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home-section" class="section active">
+            <div class="hero-section">
+                <h1>Welcome to BusBooking System</h1>
+                <p>Book your bus tickets easily and securely</p>
+            </div>
+            
+            <div class="search-container">
+                <h2>Find Your Bus</h2>
+                <form id="search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="from">From</label>
+                            <input type="text" id="from" placeholder="Departure city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="to">To</label>
+                            <input type="text" id="to" placeholder="Destination city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Search Buses</button>
+                </form>
+            </div>
+            
+            <div id="bus-list" class="bus-list"></div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login-section" class="section">
+            <div class="form-container">
+                <h2>Login to Your Account</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <p>Don't have an account? <a href="#" id="show-register">Register here</a></p>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="register-section" class="section">
+            <div class="form-container">
+                <h2>Create New Account</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-name">Full Name</label>
+                        <input type="text" id="reg-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password (min 6 characters)</label>
+                        <input type="password" id="reg-password" minlength="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-phone">Phone</label>
+                        <input type="tel" id="reg-phone" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+                <p>Already have an account? <a href="#" id="show-login">Login here</a></p>
+            </div>
+        </section>
+
+        <!-- Seat Selection Section -->
+        <section id="seat-selection-section" class="section">
+            <div class="seat-container">
+                <h2>Select Your Seats</h2>
+                <div class="bus-info-card">
+                    <h3 id="selected-bus-info"></h3>
+                    <div class="bus-details">
+                        <p><strong>Base Fare:</strong> ₹<span id="base-fare">0</span> per seat</p>
+                        <p><strong>Available Seats:</strong> <span id="available-seats">0</span></p>
+                    </div>
+                </div>
+                
+                <div class="bus-layout">
+                    <div class="driver-area">
+                        <div class="driver">Driver</div>
+                    </div>
+                    <div class="seat-map-container">
+                        <div id="seat-map" class="seat-map"></div>
+                    </div>
+                    <div class="seat-legend">
+                        <div class="legend-item">
+                            <div class="seat available"></div>
+                            <span>Available</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="seat selected"></div>
+                            <span>Selected</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="seat booked"></div>
+                            <span>Booked</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="facilities">
+                    <h3>Additional Facilities</h3>
+                    <div class="facility-options">
+                        <label class="facility-item">
+                            <input type="checkbox" class="facility" value="50">
+                            <span class="checkmark"></span>
+                            WiFi (+₹50)
+                        </label>
+                        <label class="facility-item">
+                            <input type="checkbox" class="facility" value="30">
+                            <span class="checkmark"></span>
+                            Snacks (+₹30)
+                        </label>
+                        <label class="facility-item">
+                            <input type="checkbox" class="facility" value="100">
+                            <span class="checkmark"></span>
+                            Extra Luggage (+₹100)
+                        </label>
+                        <label class="facility-item">
+                            <input type="checkbox" class="facility" value="80">
+                            <span class="checkmark"></span>
+                            Insurance (+₹80)
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="booking-summary">
+                    <h3>Booking Summary</h3>
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Selected Seats:</span>
+                            <span id="selected-seats">None</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Base Fare:</span>
+                            <span>₹<span id="summary-base-fare">0</span></span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Additional Facilities:</span>
+                            <span>₹<span id="facilities-cost">0</span></span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total Cost:</span>
+                            <span>₹<span id="total-cost">0</span></span>
+                        </div>
+                    </div>
+                    <button id="confirm-booking" class="btn-primary">Confirm Booking</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Bookings Section -->
+        <section id="bookings-section" class="section">
+            <div class="bookings-container">
+                <h2>My Bookings</h2>
+                <div id="bookings-list" class="bookings-grid"></div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="section">
+            <div class="dashboard-container">
+                <h2>Dashboard</h2>
+                <div id="user-dashboard" style="display: none;">
+                    <div class="dashboard-cards">
+                        <div class="dashboard-card">
+                            <h3>Total Bookings</h3>
+                            <p id="user-total-bookings">0</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Active Bookings</h3>
+                            <p id="user-active-bookings">0</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Total Spent</h3>
+                            <p id="user-total-spent">₹0</p>
+                        </div>
+                    </div>
+                    <div class="recent-bookings">
+                        <h3>Recent Bookings</h3>
+                        <div id="user-recent-bookings"></div>
+                    </div>
+                </div>
+                
+                <div id="admin-dashboard" style="display: none;">
+                    <div class="admin-actions">
+                        <button id="add-bus-btn" class="btn-primary">Add New Bus</button>
+                        <button id="view-bookings-btn" class="btn-primary">View All Bookings</button>
+                        <button id="view-buses-btn" class="btn-primary">Manage Buses</button>
+                    </div>
+                    
+                    <div class="dashboard-cards">
+                        <div class="dashboard-card">
+                            <h3>Total Users</h3>
+                            <p id="total-users">0</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Total Buses</h3>
+                            <p id="total-buses">0</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Total Bookings</h3>
+                            <p id="total-bookings">0</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>Revenue</h3>
+                            <p id="total-revenue">₹0</p>
+                        </div>
+                    </div>
+                    
+                    <div id="admin-content"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Add Bus Modal -->
+    <div id="add-bus-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Bus</h2>
+            <form id="add-bus-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bus-name">Bus Name</label>
+                        <input type="text" id="bus-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bus-fare">Base Fare (₹)</label>
+                        <input type="number" id="bus-fare" min="0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bus-from">From</label>
+                        <input type="text" id="bus-from" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bus-to">To</label>
+                        <input type="text" id="bus-to" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bus-date">Date</label>
+                        <input type="date" id="bus-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bus-time">Time</label>
+                        <input type="time" id="bus-time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="bus-seats">Total Seats</label>
+                    <input type="number" id="bus-seats" min="1" max="60" required>
+                </div>
+                <button type="submit" class="btn-primary">Add Bus</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Notification System -->
+    <div id="notification" class="notification"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

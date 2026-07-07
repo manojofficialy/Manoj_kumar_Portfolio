@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMax - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">CineMax</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="movies.html">Movies</a></li>
+                <li><a href="booking.html">Book Tickets</a></li>
+                <li><a href="cancellation.html">Cancellation</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="registration.html" class="btn btn-primary">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Welcome to CineMax</h1>
+                    <p>Experience movies like never before. Book your tickets online and enjoy the magic of cinema.</p>
+                    <a href="movies.html" class="btn btn-primary">Browse Movies</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-movies">
+            <div class="container">
+                <h2>Now Showing</h2>
+                <div class="movie-grid" id="featuredMovies">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading movies...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2>Why Choose CineMax?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Easy Booking</h3>
+                        <p>Simple and intuitive booking process with real-time seat selection</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Secure Payments</h3>
+                        <p>Multiple payment options with bank-level security</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Instant Confirmation</h3>
+                        <p>Get immediate booking confirmation and e-tickets</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Easy Cancellation</h3>
+                        <p>Cancel bookings easily with instant refund processing</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CineMax</h3>
+                    <p>Your premier destination for movie entertainment since 2024.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="movies.html">Now Showing</a></li>
+                        <li><a href="booking.html">Book Tickets</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            cinemaSystem.loadFeaturedMovies();
+        });
+    </script>
+</body>
+</html>

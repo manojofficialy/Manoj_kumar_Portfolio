@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-wrapper">
+            <h2>📝 Create Account</h2>
+            <p class="subtitle">Join us today! Fill in the details below.</p>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="username">
+                        <span class="label-icon">👤</span> Username
+                    </label>
+                    <input type="text" id="username" placeholder="Enter username (min 3 chars)" required>
+                    <small class="error-message" id="usernameError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">
+                        <span class="label-icon">📧</span> Email Address
+                    </label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                    <small class="error-message" id="emailError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <span class="label-icon">🔒</span> Password
+                    </label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Enter password (min 6 chars)" required>
+                        <button type="button" class="toggle-password" id="togglePassword">👁️</button>
+                    </div>
+                    <div class="password-strength" id="passwordStrength"></div>
+                    <small class="error-message" id="passwordError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        <span class="label-icon">✅</span> Confirm Password
+                    </label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                    <small class="error-message" id="confirmPasswordError"></small>
+                </div>
+
+                <button type="submit" id="submitBtn">
+                    <span class="btn-text">Register</span>
+                    <span class="btn-loader" style="display:none;">⏳</span>
+                </button>
+            </form>
+
+            <div id="successMessage" class="success-message"></div>
+            <div id="errorMessage" class="error-message-global"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

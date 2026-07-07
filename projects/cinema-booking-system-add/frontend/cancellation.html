@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancellation - CineMax</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Cancellation Page Specific Styles */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            color: var(--gray-light);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cancellation-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Policy Section */
+        .cancellation-info {
+            background: var(--secondary-light);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary);
+        }
+
+        .cancellation-info h2 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .policy-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .policy-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--gray-dark);
+        }
+
+        .policy-item h3 {
+            color: var(--light);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .policy-item p {
+            color: var(--gray-light);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .policy-item ul {
+            color: var(--gray-light);
+            padding-left: 1.5rem;
+            margin: 0;
+        }
+
+        .policy-item li {
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .policy-item strong {
+            color: var(--light);
+        }
+
+        /* Cancellation Form Section */
+        .cancellation-form {
+            background: var(--secondary-light);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary);
+        }
+
+        .cancellation-form h2 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray-dark);
+            border-radius: var(--border-radius);
+            background: var(--secondary);
+            color: var(--light);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.1);
+        }
+
+        .btn-find-booking {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .btn-find-booking:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-find-booking:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Booking Details Card */
+        .booking-details-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--gray-dark);
+            margin-top: 2rem;
+            animation: slideDown 0.3s ease;
+        }
+
+        .booking-details-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+        }
+
+        .booking-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            color: var(--gray-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-value {
+            color: var(--light);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .cancellation-warning {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid var(--warning);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .cancellation-warning.error {
+            background: rgba(220, 53, 69, 0.1);
+            border-color: var(--danger);
+        }
+
+        .cancellation-warning p {
+            color: var(--light);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .cancellation-warning strong {
+            color: var(--warning);
+        }
+
+        .cancellation-warning.error strong {
+            color: var(--danger);
+        }
+
+        .btn-cancel-booking {
+            width: 100%;
+            padding: 1rem;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-cancel-booking:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel-booking:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Cancellation Result */
+        .cancellation-result {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--gray-dark);
+            margin-top: 2rem;
+            animation: slideDown 0.3s ease;
+        }
+
+        .success-message {
+            text-align: center;
+            color: var(--light);
+        }
+
+        .success-message h3 {
+            color: var(--success);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .success-message p {
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+
+        .success-message strong {
+            color: var(--success);
+        }
+
+        .refund-details {
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid var(--success);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: var(--secondary-light);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .faq-section h2 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            border: 1px solid var(--gray-dark);
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary);
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-item h3 {
+            color: var(--light);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .faq-item h3::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .faq-item.active h3::after {
+            content: '-';
+        }
+
+        .faq-item p {
+            color: var(--gray-light);
+            line-height: 1.6;
+            margin: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active p {
+            max-height: 500px;
+        }
+
+        /* Loading States */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading p {
+            color: var(--gray-light);
+            margin-top: 1rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .processing {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* Status Indicators */
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-confirmed {
+            background: rgba(40, 167, 69, 0.2);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .status-cancelled {
+            background: rgba(220, 53, 69, 0.2);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .status-refunded {
+            background: rgba(23, 162, 184, 0.2);
+            color: var(--info);
+            border: 1px solid var(--info);
+        }
+
+        /* Timeline */
+        .refund-timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .refund-timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gray-dark);
+            z-index: 1;
+        }
+
+        .timeline-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 2;
+            background: var(--secondary-light);
+            padding: 0 1rem;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gray-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .timeline-step.active .step-icon {
+            background: var(--primary);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        .timeline-step.completed .step-icon {
+            background: var(--success);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.8rem;
+            color: var(--gray-light);
+            text-align: center;
+        }
+
+        .timeline-step.active .step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .timeline-step.completed .step-label {
+            color: var(--success);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .cancellation-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .booking-info {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .refund-timeline {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .refund-timeline::before {
+                display: none;
+            }
+
+            .timeline-step {
+                flex-direction: row;
+                gap: 1rem;
+                width: 100%;
+                padding: 0.5rem 0;
+            }
+
+            .step-label {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .cancellation-info,
+            .cancellation-form,
+            .faq-section {
+                padding: 1.5rem;
+            }
+
+            .policy-item {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+            }
+
+            .cancellation-info h2,
+            .cancellation-form h2,
+            .faq-section h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">CineMax</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="movies.html">Movies</a></li>
+                <li><a href="booking.html">Book Tickets</a></li>
+                <li><a href="cancellation.html" class="active">Cancellation</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <!-- Dynamically filled -->
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <h1>Booking Cancellation</h1>
+                <p>Cancel your booking and get refund as per our policy</p>
+            </div>
+
+            <div class="cancellation-container">
+                <!-- Policy Information -->
+                <div class="cancellation-info">
+                    <h2>Cancellation Policy</h2>
+                    <div class="policy-details">
+                        <div class="policy-item">
+                            <h3>🕒 Cancellation Timeframe</h3>
+                            <p>You can cancel your booking up to 2 hours before the showtime. Cancellations made after this time are not eligible for refunds.</p>
+                        </div>
+                        <div class="policy-item">
+                            <h3>💰 Refund Policy</h3>
+                            <ul>
+                                <li><strong>More than 4 hours before show:</strong> 100% refund</li>
+                                <li><strong>2-4 hours before show:</strong> 80% refund</li>
+                                <li><strong>Less than 2 hours before show:</strong> No refund</li>
+                                <li><strong>Booking fees:</strong> Non-refundable in all cases</li>
+                            </ul>
+                        </div>
+                        <div class="policy-item">
+                            <h3>⚡ Refund Processing</h3>
+                            <p>Refunds are processed within 5-7 business days to your original payment method. You will receive email confirmation once the refund is initiated.</p>
+                        </div>
+                        <div class="policy-item">
+                            <h3>📞 Need Help?</h3>
+                            <p>Contact our support team for assistance with cancellations or refund-related queries.</p>
+                            <p><strong>Email:</strong> support@cinemax.com<br>
+                            <strong>Phone:</strong> 1-800-CINEMAX</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cancellation Form -->
+                <div class="cancellation-form">
+                    <h2>Cancel Your Booking</h2>
+                    
+                    <div class="form-group">
+                        <label for="bookingId">Booking ID</label>
+                        <input type="text" id="bookingId" placeholder="Enter your booking ID (e.g., BK123456)" maxlength="20">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Registered Email</label>
+                        <input type="email" id="email" placeholder="Enter your registered email">
+                    </div>
+
+                    <button class="btn-find-booking" id="findBookingBtn" onclick="cancellationManager.findBooking()">
+                        Find Booking
+                    </button>
+
+                    <!-- Booking Details -->
+                    <div id="bookingDetails" class="booking-details-card hidden">
+                        <!-- Booking details will be loaded here -->
+                    </div>
+
+                    <!-- Cancellation Result -->
+                    <div id="cancellationResult" class="cancellation-result hidden">
+                        <!-- Cancellation result will be shown here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h3>How long does it take to receive my refund?</h3>
+                        <p>Refunds are typically processed within 5-7 business days. The time it takes for the refund to appear in your account depends on your bank or payment provider. Credit card refunds may take 1-2 billing cycles to appear on your statement.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Can I cancel only some tickets from my booking?</h3>
+                        <p>Currently, we only support cancellation of entire bookings. Partial cancellations are not available. If you need to change the number of tickets, you'll need to cancel the entire booking and create a new one with the correct number of tickets.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>What if I miss the show?</h3>
+                        <p>Unfortunately, we cannot provide refunds for missed shows. Please ensure you arrive on time for your movie. We recommend arriving at least 30 minutes before the showtime to account for any delays.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Can I cancel a booking made with a promotion or discount?</h3>
+                        <p>Yes, but the refund amount will be calculated based on the actual amount paid after applying the discount. Promotional discounts cannot be reinstated once the booking is cancelled.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>What happens if the show is cancelled by the cinema?</h3>
+                        <p>If a show is cancelled by the cinema, you will receive a 100% refund automatically. The refund will be processed within 3-5 business days, and you will receive notification via email.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Can I transfer my booking to someone else?</h3>
+                        <p>Yes, you can transfer your booking to someone else. The person using the tickets should have the booking confirmation and a valid ID. No formal transfer process is required.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CineMax</h3>
+                    <p>Fair and transparent cancellation policy</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Need Help?</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact Support</a></li>
+                        <li>Email: support@cinemax.com</li>
+                        <li>Phone: 1-800-CINEMAX</li>
+                        <li>Hours: 9 AM - 11 PM (7 days a week)</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="movies.html">Book Tickets</a></li>
+                        <li><a href="dashboard.html">My Bookings</a></li>
+                        <li><a href="cancellation.html">Cancellation Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Cancellation Management with Embedded JavaScript
+        class CancellationManager {
+            constructor() {
+                this.currentBooking = null;
+                this.init();
+            }
+
+            init() {
+                cinemaSystem.updateUIForAuth();
+                this.setupEventListeners();
+                this.loadDemoBookings();
+            }
+
+            setupEventListeners() {
+                // Enter key support for form
+                document.getElementById('bookingId').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.findBooking();
+                    }
+                });
+
+                document.getElementById('email').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.findBooking();
+                    }
+                });
+
+                // FAQ accordion
+                document.querySelectorAll('.faq-item h3').forEach(question => {
+                    question.addEventListener('click', () => {
+                        const faqItem = question.parentElement;
+                        faqItem.classList.toggle('active');
+                    });
+                });
+            }
+
+            loadDemoBookings() {
+                // Store demo bookings in localStorage for simulation
+                const demoBookings = [
+                    {
+                        id: 'BK1001',
+                        email: 'user@example.com',
+                        movie: 'Avengers: Endgame',
+                        showtime: new Date(Date.now() + 6 * 60 * 60 * 1000), // 6 hours from now
+                        seats: ['A1', 'A2', 'A3'],
+                        totalAmount: 36,
+                        status: 'confirmed',
+                        paymentMethod: 'Credit Card'
+                    },
+                    {
+                        id: 'BK1002',
+                        email: 'user@example.com',
+                        movie: 'The Batman',
+                        showtime: new Date(Date.now() + 3 * 60 * 60 * 1000), // 3 hours from now
+                        seats: ['B5'],
+                        totalAmount: 12,
+                        status: 'confirmed',
+                        paymentMethod: 'PayPal'
+                    },
+                    {
+                        id: 'BK1003',
+                        email: 'user@example.com',
+                        movie: 'Spider-Man: No Way Home',
+                        showtime: new Date(Date.now() + 1 * 60 * 60 * 1000), // 1 hour from now
+                        seats: ['C3', 'C4'],
+                        totalAmount: 24,
+                        status: 'confirmed',
+                        paymentMethod: 'Credit Card'
+                    }
+                ];
+
+                localStorage.setItem('demoBookings', JSON.stringify(demoBookings));
+            }
+
+            async findBooking() {
+                const bookingId = document.getElementById('bookingId').value.trim();
+                const email = document.getElementById('email').value.trim();
+
+                if (!bookingId || !email) {
+                    cinemaSystem.showNotification('Please enter both Booking ID and Email', 'error');
+                    return;
+                }
+
+                if (!cinemaSystem.validateEmail(email)) {
+                    cinemaSystem.showNotification('Please enter a valid email address', 'error');
+                    return;
+                }
+
+                // Show loading state
+                const findBtn = document.getElementById('findBookingBtn');
+                const originalText = findBtn.textContent;
+                findBtn.innerHTML = '<div class="spinner-small"></div> Searching...';
+                findBtn.disabled = true;
+
+                try {
+                    // Simulate API call delay
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+
+                    // Try to find booking in demo data first
+                    const demoBookings = JSON.parse(localStorage.getItem('demoBookings') || '[]');
+                    const booking = demoBookings.find(b => 
+                        b.id.toUpperCase() === bookingId.toUpperCase() && 
+                        b.email.toLowerCase() === email.toLowerCase()
+                    );
+
+                    if (booking) {
+                        this.currentBooking = booking;
+                        this.displayBookingDetails(booking);
+                        cinemaSystem.showNotification('Booking found successfully!', 'success');
+                    } else {
+                        // Try API if available
+                        const response = await fetch(`http://localhost:5000/api/bookings/${bookingId}`);
+                        if (response.ok) {
+                            const data = await response.json();
+                            if (data.success && data.data.user.email === email) {
+                                this.currentBooking = data.data;
+                                this.displayBookingDetails(data.data);
+                                cinemaSystem.showNotification('Booking found successfully!', 'success');
+                            } else {
+                                throw new Error('Booking not found');
+                            }
+                        } else {
+                            throw new Error('Booking not found');
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error finding booking:', error);
+                    cinemaSystem.showNotification('Booking not found. Please check your Booking ID and Email.', 'error');
+                    this.hideBookingDetails();
+                } finally {
+                    // Restore button state
+                    findBtn.textContent = originalText;
+                    findBtn.disabled = false;
+                }
+            }
+
+            displayBookingDetails(booking) {
+                const now = new Date();
+                const showtime = new Date(booking.showtime);
+                const hoursUntilShow = (showtime - now) / (1000 * 60 * 60);
+                
+                const canCancel = hoursUntilShow > 2;
+                const refundPercentage = hoursUntilShow > 4 ? 100 : 80;
+                const refundAmount = canCancel ? (booking.totalAmount * refundPercentage / 100) : 0;
+                const bookingFee = 2; // Fixed booking fee
+                const netRefund = Math.max(0, refundAmount - bookingFee);
+
+                const bookingDetails = document.getElementById('bookingDetails');
+                bookingDetails.innerHTML = `
+                    <h3>Booking Found</h3>
+                    <div class="booking-info">
+                        <div class="info-item">
+                            <span class="info-label">Booking ID</span>
+                            <span class="info-value">${booking.id}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Status</span>
+                            <span class="status-indicator status-confirmed">Confirmed</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Movie</span>
+                            <span class="info-value">${booking.movie}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Showtime</span>
+                            <span class="info-value">${showtime.toLocaleString()}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Seats</span>
+                            <span class="info-value">${booking.seats.join(', ')}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Total Paid</span>
+                            <span class="info-value">$${booking.totalAmount}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Time Until Show</span>
+                            <span class="info-value">${Math.floor(hoursUntilShow)} hours ${Math.floor((hoursUntilShow % 1) * 60)} minutes</span>
+                        </div>
+                    </div>
+
+                    ${canCancel ? `
+                        <div class="cancellation-warning">
+                            <p>⚠️ You will receive a refund of <strong>$${netRefund}</strong> (${refundPercentage}% of ticket value - $${bookingFee} booking fee)</p>
+                        </div>
+                        
+                        <div class="refund-timeline">
+                            <div class="timeline-step completed">
+                                <div class="step-icon">1</div>
+                                <span class="step-label">Cancellation Request</span>
+                            </div>
+                            <div class="timeline-step active">
+                                <div class="step-icon">2</div>
+                                <span class="step-label">Refund Initiated</span>
+                            </div>
+                            <div class="timeline-step">
+                                <div class="step-icon">3</div>
+                                <span class="step-label">Amount Refunded</span>
+                            </div>
+                        </div>
+
+                        <button class="btn-cancel-booking" onclick="cancellationManager.cancelBooking()">
+                            Confirm Cancellation
+                        </button>
+                    ` : `
+                        <div class="cancellation-warning error">
+                            <p>❌ Cancellation not available. Less than 2 hours until showtime.</p>
+                        </div>
+                        <button class="btn-cancel-booking" disabled>
+                            Cancellation Not Available
+                        </button>
+                    `}
+                `;
+
+                bookingDetails.classList.remove('hidden');
+                document.getElementById('cancellationResult').classList.add('hidden');
+            }
+
+            hideBookingDetails() {
+                document.getElementById('bookingDetails').classList.add('hidden');
+                document.getElementById('cancellationResult').classList.add('hidden');
+            }
+
+            async cancelBooking() {
+                if (!this.currentBooking) {
+                    cinemaSystem.showNotification('No booking selected', 'error');
+                    return;
+                }
+
+                if (!confirm('Are you sure you want to cancel this booking? This action cannot be undone.')) {
+                    return;
+                }
+
+                const cancelBtn = document.querySelector('.btn-cancel-booking');
+                const originalText = cancelBtn.textContent;
+                cancelBtn.innerHTML = '<div class="spinner-small"></div> Processing...';
+                cancelBtn.disabled = true;
+
+                try {
+                    // Simulate processing delay
+                    await new Promise(resolve => setTimeout(resolve, 3000));
+
+                    // Calculate refund details
+                    const now = new Date();
+                    const showtime = new Date(this.currentBooking.showtime);
+                    const hoursUntilShow = (showtime - now) / (1000 * 60 * 60);
+                    const refundPercentage = hoursUntilShow > 4 ? 100 : 80;
+                    const refundAmount = this.currentBooking.totalAmount * refundPercentage / 100;
+                    const bookingFee = 2;
+                    const netRefund = Math.max(0, refundAmount - bookingFee);
+
+                    // Generate refund ID
+                    const refundId = 'RF' + Date.now();
+
+                    // Show success result
+                    this.showCancellationResult({
+                        success: true,
+                        refundId: refundId,
+                        refundAmount: netRefund,
+                        originalAmount: this.currentBooking.totalAmount,
+                        bookingId: this.currentBooking.id
+                    });
+
+                    cinemaSystem.showNotification('Booking cancelled successfully!', 'success');
+
+                    // Update demo booking status
+                    const demoBookings = JSON.parse(localStorage.getItem('demoBookings') || '[]');
+                    const updatedBookings = demoBookings.map(b => 
+                        b.id === this.currentBooking.id ? { ...b, status: 'cancelled' } : b
+                    );
+                    localStorage.setItem('demoBookings', JSON.stringify(updatedBookings));
+
+                } catch (error) {
+                    console.error('Error cancelling booking:', error);
+                    cinemaSystem.showNotification('Cancellation failed. Please try again.', 'error');
+                    
+                    // Restore button state
+                    cancelBtn.textContent = originalText;
+                    cancelBtn.disabled = false;
+                }
+            }
+
+            showCancellationResult(result) {
+                const cancellationResult = document.getElementById('cancellationResult');
+                
+                if (result.success) {
+                    cancellationResult.innerHTML = `
+                        <div class="success-message">
+                            <h3>✅ Booking Cancelled Successfully</h3>
+                            <p>Your booking has been cancelled and refund has been initiated.</p>
+                            
+                            <div class="refund-details">
+                                <p><strong>Refund Amount:</strong> $${result.refundAmount.toFixed(2)}</p>
+                                <p><strong>Original Amount:</strong> $${result.originalAmount}</p>
+                                <p><strong>Refund ID:</strong> ${result.refundId}</p>
+                                <p><strong>Booking ID:</strong> ${result.bookingId}</p>
+                            </div>
+
+                            <div class="refund-timeline">
+                                <div class="timeline-step completed">
+                                    <div class="step-icon">✓</div>
+                                    <span class="step-label">Cancellation Request</span>
+                                </div>
+                                <div class="timeline-step completed">
+                                    <div class="step-icon">✓</div>
+                                    <span class="step-label">Refund Initiated</span>
+                                </div>
+                                <div class="timeline-step active">
+                                    <div class="step-icon">3</div>
+                                    <span class="step-label">Amount Refunded</span>
+                                </div>
+                            </div>
+
+                            <p>The refund will be processed to your original payment method within 5-7 business days.</p>
+                            <p>You will receive a confirmation email shortly with all the details.</p>
+                            
+                            <div style="margin-top: 2rem;">
+                                <button class="btn btn-primary" onclick="window.location.href='dashboard.html'">
+                                    View My Bookings
+                                </button>
+                                <button class="btn btn-secondary" onclick="window.location.href='movies.html'">
+                                    Book New Tickets
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    cancellationResult.innerHTML = `
+                        <div class="success-message">
+                            <h3 style="color: var(--danger);">❌ Cancellation Failed</h3>
+                            <p>We encountered an issue while processing your cancellation request.</p>
+                            <p>Please try again later or contact our support team for assistance.</p>
+                            <button class="btn btn-primary" onclick="cancellationManager.hideCancellationResult()">
+                                Try Again
+                            </button>
+                        </div>
+                    `;
+                }
+
+                cancellationResult.classList.remove('hidden');
+                document.getElementById('bookingDetails').classList.add('hidden');
+            }
+
+            hideCancellationResult() {
+                document.getElementById('cancellationResult').classList.add('hidden');
+                // Clear form
+                document.getElementById('bookingId').value = '';
+                document.getElementById('email').value = '';
+            }
+        }
+
+        // Initialize cancellation manager
+        const cancellationManager = new CancellationManager();
+    </script>
+</body>
+</html>

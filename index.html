@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Manoj Kumar — Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Manoj Kumar — Full-stack Developer portfolio">
+  <!-- Font Awesome 6 (free) -->
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/bg_1.png">
+  <style>
+    /* ==========================================================================
+   Manoj Kumar — Portfolio Stylesheet
+   ========================================================================== */
+
+:root{
+  --bg:            #000000;
+  --bg-card:       #141414;
+  --bg-card-2:     #1a1a1a;
+  --accent:        #F9A826;
+  --accent-2:      #F96D00;
+  --text:          #ffffff;
+  --text-muted:    #a9a9a9;
+  --text-faint:    #6f6f6f;
+  --border:        #000000;
+  --radius:        6px;
+  --container:     1140px;
+  --transition:    .35s cubic-bezier(.4,0,.2,1);
+}
+
+*, *::before, *::after{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img{ max-width:100%; display:block; }
+a{ color: var(--accent); text-decoration:none; transition: color var(--transition); }
+a:hover{ color: var(--text); }
+ul{ list-style:none; margin:0; padding:0; }
+
+.container{
+  width:100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Grid helpers (lightweight bootstrap-esque) */
+.row{ display:flex; flex-wrap:wrap; margin:0 -15px; }
+.row > [class*="col"]{ padding:0 15px; width:100%; }
+.col-md-4{ flex:0 0 auto; }
+.col-md-6{ flex:0 0 auto; }
+.col-md-7{ flex:0 0 auto; }
+.col-md-8{ flex:0 0 auto; }
+.col-md-10{ flex:0 0 auto; }
+.col-md-12{ flex:0 0 auto; width:100%; }
+.col-md{ flex:1 1 0; }
+@media (min-width: 768px){
+  .col-md-4{ width:33.3333%; }
+  .col-md-6{ width:50%; }
+  .col-md-7{ width:58.3333%; }
+  .col-md-8{ width:66.6667%; }
+  .col-md-10{ width:83.3333%; }
+}
+.col-lg-3{ flex:0 0 auto; }
+.col-lg-5{ flex:0 0 auto; }
+.col-lg-7{ flex:0 0 auto; }
+@media (min-width: 992px){
+  .col-lg-3{ width:25%; }
+  .col-lg-5{ width:41.6667%; }
+  .col-lg-7{ width:58.3333%; }
+}
+.justify-content-center{ justify-content:center; }
+.align-items-center{ align-items:center; }
+.text-center{ text-align:center; }
+.mt-5{ margin-top:3rem; }
+.mb-4{ margin-bottom:1.5rem; }
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-block;
+  padding: 14px 32px;
+  border-radius: 40px;
+  font-size: .8rem;
+  font-weight:600;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  border: 2px solid transparent;
+  cursor:pointer;
+  transition: all var(--transition);
+}
+.btn-primary{
+  background: var(--accent);
+  color:#0a0a0a;
+}
+.btn-primary:hover{
+  background: var(--accent-2);
+  color:#fff;
+  transform: translateY(-2px);
+}
+.btn-outline{
+  background:transparent;
+  border-color: rgba(255,255,255,.5);
+  color:#fff;
+}
+.btn-outline:hover{
+  background:#fff;
+  color:#0a0a0a;
+  border-color:#fff;
+}
+.btn-lg{ padding:16px 44px; }
+
+/* ---------- Loader ---------- */
+#page-loader{
+  position:fixed; inset:0; z-index:9999;
+  background:#0a0a0a;
+  display:flex; align-items:center; justify-content:center;
+  transition: opacity .5s ease, visibility .5s ease;
+}
+#page-loader.done{ opacity:0; visibility:hidden; }
+.loader-ring{
+  width:44px; height:44px;
+  border:3px solid #000000;
+  border-top-color: var(--accent-2);
+  border-radius:50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin{ to{ transform: rotate(360deg); } }
+
+/* ---------- Navbar ---------- */
+.navbar{
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  background: #000000;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+.nav-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 18px 20px;
+}
+.navbar-brand{
+  font-weight:800; font-size:1.3rem; letter-spacing:2px;
+  color:#fff; text-transform:uppercase;
+}
+.navbar-brand:hover{ color: var(--accent); }
+.navbar-nav{ display:flex; gap:34px; }
+.nav-link{
+  color:#e5e5e5; font-size:.85rem; font-weight:500;
+  letter-spacing:.5px; position:relative; padding:4px 0;
+}
+.nav-link::after{
+  content:''; position:absolute; left:0; bottom:-4px;
+  width:0; height:2px; background: var(--accent);
+  transition: width var(--transition);
+}
+.nav-link:hover, .nav-link.active{ color: var(--accent); }
+.nav-link:hover::after, .nav-link.active::after{ width:100%; }
+.nav-toggle{
+  display:none; align-items:center; gap:8px;
+  background:none; border:none; color:#fff; cursor:pointer;
+  font-size:.85rem; font-weight:600; text-transform:uppercase;
+}
+
+@media (max-width: 900px){
+  .nav-toggle{ display:flex; }
+  .navbar-nav{
+    position:fixed; top:64px; right:0; height:calc(100vh - 64px);
+    width:240px; background:#0a0a0a; flex-direction:column; gap:0;
+    border-left:1px solid var(--border);
+    transform: translateX(100%);
+    transition: transform var(--transition);
+    padding: 20px 0;
+  }
+  .navbar-nav.open{ transform: translateX(0); }
+  .nav-item{ padding: 14px 24px; border-bottom:1px solid var(--border); }
+}
+
+/* ---------- Section base ---------- */
+.ftco-section{ padding: 7em 0; }
+.heading-section h1.ghost-heading{
+  font-size: 5rem; font-weight:800; color: rgba(255,255,255,.04);
+  position:absolute; top:-1.4rem; left:15; z-index:0; margin:0;
+  letter-spacing:2px;
+}
+.ghost-heading.ghost-center{ left:50%; transform:translateX(-50%); white-space:nowrap; }
+.heading-section{ position:relative; padding-top:1.5rem; margin-bottom:4rem; }
+.heading-section h2{
+  position:relative; z-index:1;
+  font-size:2.2rem; font-weight:700; margin:0 0 1rem;
+}
+.heading-section p{ color: var(--text-muted); max-width:560px; margin:0 auto; }
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative; min-height:100vh;
+  background:#000000; overflow:hidden;
+}
+.hero-slider{ position:relative; min-height:100vh; }
+.slide{
+  position:absolute; inset:0; opacity:0; visibility:hidden;
+  transition: opacity .8s ease;
+  display:flex; align-items:center;
+  padding-top: 90px;
+}
+.slide.active{ opacity:1; visibility:visible; position:relative; }
+.hero-grid{
+  display:flex; align-items:center; justify-content:flex-start;
+  flex-wrap:wrap; gap:2rem; gap: 0;
+}
+.hero-text{ padding: 20px; gap: 0; flex: 420px; }
+.hero-text .subheading{ margin: 0;
+  color: var(--accent); text-transform:uppercase; letter-spacing:3px;
+  font-size:.85rem; font-weight:600;
+}
+.hero-text h1{
+  font-size: 3.4rem; font-weight:800; line-height:1.2; margin:1rem 0;
+}
+.hero-text h1 span{ color: var(--accent); }
+.hero-text h2{ font-size:1.6rem; font-weight:400; color:#e5e5e5; margin:0 0 2rem; }
+.hero-btns{ display:flex; gap:16px; flex-wrap:wrap; }
+.hero-img{ flex:2 1 360px; display:flex; justify-content: flex-start; }
+.hero-img img{ max-height:100vh; object-fit:contain; }
+.slider-dots{
+  position:absolute; bottom:40px; left:50%; transform:translateX(-50%);
+  display:flex; gap:10px; z-index:2;
+}
+.slider-dots button{
+  width:10px; height:10px; border-radius:50%;
+  border:1px solid var(--accent); background:transparent; cursor:pointer;
+  padding:0; transition: background var(--transition);
+}
+.slider-dots button.active{ background: var(--accent); }
+
+/* ---------- About ---------- */
+.about-row{
+    display: flex;
+    align-items: center;
+}
+
+.about-row .col-lg-5{
+    flex: 0 0 40%;
+    max-width: 40%;
+}
+
+.about-row .col-lg-7{
+    flex: 0 0 60%;
+    max-width: 60%;
+}
+
+.img-about{
+    width: 100%;
+    max-width: 380px;
+    margin: auto;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.img-about img{
+    width: 100%;
+    display: block;
+}
+
+.about-info{
+    margin: 1.5rem 0 2rem;
+}
+
+.about-info li{
+    display:flex;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.about-info li span:first-child{
+    width:130px;
+    font-weight:600;
+    flex-shrink:0;
+}
+
+.about-info li span:last-child{
+    color:var(--text-muted);
+}
+
+.lead-text{
+    color:#dcdcdc;
+}
+
+.counter-inline{
+    display:flex;
+    align-items:center;
+    gap:2rem;
+    flex-wrap:wrap;
+}
+
+.counter-inline .number{
+    display:block;
+    font-size:2.2rem;
+    font-weight:800;
+    color:var(--accent);
+}
+
+.counter-inline .number-label{
+    color:var(--text-muted);
+}
+/* ---------- Education ---------- */
+.edu-grid{ display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px; }
+.resume-wrap{
+  background: var(--bg-card);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 1.6rem;
+}
+.resume-wrap .date{
+  color: var(--accent); font-weight:700; font-size:.9rem; letter-spacing:1px;
+}
+.resume-wrap h2{ font-size:1.3rem; font-weight:700; margin:.6rem 0 .2rem; }
+.resume-wrap .position{
+  color: var(--text-faint); text-transform:uppercase; font-size:.75rem; letter-spacing:1.5px;
+}
+.resume-wrap p{ color: var(--text-muted); margin-top:1rem; font-size:.92rem; }
+
+/* ---------- knowledge ---------- */
+.knowledge-grid{ display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px; }
+.knowledge-card{
+  display:block; text-align:center;
+  background: var(--bg-card); border:1px solid var(--border);
+  border-radius: var(--radius); padding: 3rem 1.5rem;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.knowledge-card:hover{ transform: translateY(-6px); border-color: var(--accent); }
+.knowledge-card .icon{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:64px; height:64px; border-radius:50%;
+  font-size:1.6rem; margin-bottom:1.4rem;
+}
+.knowledge-card h3{ color:#fff; font-size:1.2rem; font-weight:600; margin:0; }
+.knowledge-card svg{
+    width: 60px;;
+    height: 60px;
+    fill:none;
+    stroke:var(--accent);
+    stroke-width:1.5;
+  }
+
+/* ---------- Skills ---------- */
+.skills-grid{ display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px 60px; }
+.progress-wrap h3{color: #dcdcdc; font-size:1rem; font-weight:600; margin-bottom:.5rem; }
+.progress{
+  height:8px; background:#1f1f1f; border-radius:1px; overflow:hidden; position:relative;
+}
+.progress-bar{
+  height:100%; width:0; border-radius:6px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  position:relative; transition: width 1.4s cubic-bezier(.22,1,.36,1);
+}
+.progress-wrap span{
+  position:absolute; 
+  right: .9rem; 
+  top:20px;
+  font-size:.9rem;
+  color: #dcdcdc;
+  font-weight: 600;
+
+}
+.progress-bar span{
+  position:absolute; 
+  right:0; 
+  top:-24px; 
+  font-size:.8rem; 
+  color: #dcdcdc; 
+  font-weight:600;
+}
+
+/* ---------- Projects ---------- */
+.projects-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 0; justify-content:center; }
+.project{
+  position:relative; border-radius: var(--radius); overflow:hidden;
+  min-height: 280px; background-size:cover; background-position:center;
+  display:flex; align-items:flex-end; justify-content:center;
+  border:1px solid var(--border); 
+}
+.project:hover {transition: .4s ease;
+   transform: scale(1.06);
+}
+.project .overlay{ 
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.85));
+}
+.project .text{ position:relative; z-index:1; text-align:center; padding:2rem; }
+.project .text h3{ margin:0 0 .3rem; font-size:1.3rem; }
+.project a{ color:#fff; }
+.project .text span{ color: var(--accent); font-size:.8rem; text-transform:uppercase; letter-spacing:1px; }
+
+/* ---------- Counter ---------- */
+.ftco-counter{
+  position:relative; background-size:cover; background-position:center;
+  padding: 5rem 0;
+}
+.ftco-counter .overlay{ position:absolute; inset:0; background: rgba(0,0,0,.55); }
+.counter-grid{ position:relative; z-index:1; text-align:center; gap:1.2rem 0; }
+.block-18{
+  background: rgba(10,10,10,.7); border:1px solid var(--border);
+  border-radius: var(--radius); padding:2rem 1rem;
+}
+.block-18 .number{ display:block; font-size:2.2rem; font-weight:800; color: var(--accent); }
+.block-18 span:last-child{ color:#ddd; font-size:.85rem; }
+
+/* ---------- Hire Me ---------- */
+.ftco-hireme{
+  position:relative; background-size:cover; background-position:center;
+  padding: 6rem 0;
+}
+.ftco-hireme .overlay{ position:absolute; inset:0; background: rgba(0,0,0,.65); }
+.ftco-hireme .container{ position:relative; z-index:1; }
+.ftco-hireme h2{ font-size:2rem; font-weight:700; margin-bottom:1rem; }
+.ftco-hireme h2 span{ color: var(--accent); }
+.ftco-hireme p{ color:#ddd; margin-bottom:1.6rem; }
+
+/* ---------- Contact ---------- */
+.contact-info{display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px; 
+    text-align: center;
+  }
+    
+.contact-info .box{ 
+  background: var(--bg); border:1px solid var(--bg);
+  border-radius: 6px; padding: 2.4rem 1.4rem;
+  text-align:center; height:100%;
+}
+.contact-info .icon{
+  width:70px; height:70px; margin:0 auto 1.2rem;
+  border-radius:50%; background: #111111; color: #a9a9a9;
+  display:flex; align-items:center; justify-content:center; font-size:1.3rem;
+}
+.contact-info h3{ font-size:1rem; font-weight:700; margin-bottom:.6rem; }
+.contact-info p{ color: #b5b5b5; font-size:.9rem; word-break:break-word; line-height: 1.5; }
+.contact-info .a {color: #b5b5b5;}
+
+.text{
+    color: #b5b5b5;
+    font-size:14px;
+    line-height:1.7;
+  }
+  .text a{
+    color: #b5b5b5;
+    text-decoration:none;
+  }
+
+/* ---------- Footer ---------- */
+.ftco-footer{ background:#050505; padding: 5rem 0 2rem; border-top:1px solid var(--border); }
+.footer-grid{ gap: 2rem 0; margin-bottom:3rem; }
+.footer-heading{ font-size:1.1rem; font-weight:700; margin-bottom:1.2rem; }
+.ftco-footer p{ color: var(--text-muted); font-size:.9rem; }
+.footer-social{ display:flex; gap:10px; margin-top:1.5rem; }
+.footer-social a{
+  width:38px; height:38px; border-radius:50%; border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; color:#fff;
+}
+.footer-social a:hover{ background: var(--accent); border-color: var(--accent); color:#0a0a0a; }
+.footer-links li{ margin-bottom:.7rem; }
+.footer-links a{ color: var(--text-muted); font-size:.9rem; }
+.footer-links a i{ margin-right:8px; color: var(--accent); font-size:.75rem; }
+.footer-links a:hover{ color:#fff; }
+.footer-contact li{ display:flex; gap:10px; margin-bottom:1rem; color: var(--text-muted); font-size:.9rem; }
+.footer-contact li i{ color: var(--accent); margin-top:3px; }
+.footer-contact a{ color: var(--text-muted); }
+.footer-bottom{ border-top:1px solid var(--border); padding-top:2rem; }
+.footer-bottom p{ margin:0; }
+.footer-bottom a{ color: var(--accent); }
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{
+  opacity:0; transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.in-view{ opacity:1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity:1; transform:none; transition:none; }
+  .progress-bar{ transition:none; }
+  html{ scroll-behavior:auto; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767px){
+  .ftco-section{ padding: 4.5em 0; }
+  .hero-text h1{ font-size:2.4rem; }
+  .heading-section h1.ghost-heading{ font-size:3rem; }
+  .about-info li span:first-child{ width:110px; }
+}
+
+  </style>
+</head>
+<body>
+
+  <div id="page-loader"><div class="loader-ring"></div></div>
+
+  <nav class="navbar" id="ftco-navbar">
+    <div class="container nav-inner">
+      <a class="navbar-brand" href="#home-section">Manoj</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="bi bi-list"></i> <span>Menu</span>
+      </button>
+      <ul class="navbar-nav" id="ftco-nav">
+        <li class="nav-item"><a href="#home-section" class="nav-link active">Home</a></li>
+        <li class="nav-item"><a href="#about-section" class="nav-link">About</a></li>
+        <li class="nav-item"><a href="#education-section" class="nav-link">Education</a></li>
+        <li class="nav-item"><a href="#knowledge-section" class="nav-link">knowledge</a></li>
+        <li class="nav-item"><a href="#skills-section" class="nav-link">Skills</a></li>
+        <li class="nav-item"><a href="#projects-section" class="nav-link">Projects</a></li>
+        <li class="nav-item"><a href="#contact-section" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home-section" class="hero">
+    <div class="hero-slider">
+
+      <div class="slide active">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <span class="subheading">Hello!</span>
+            <h1>I'm <span>Manoj Kumar</span></h1>
+            <h2>Full-stack Developer</h2>
+            <p class="hero-btns">
+              <a href="#contact-section" class="btn btn-primary">Hire me</a>
+              <a href="#projects-section" class="btn btn-outline">My works</a>
+            </p>
+          </div>
+          <div class="hero-img">
+            <img src="images/bg_1.png" alt="Manoj Kumar">
+          </div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <span class="subheading">Hello!</span>
+            <h1>I'm a <span>fullstack developer</span> at coimbatore</h1>
+            <p class="hero-btns">
+              <a href="#contact-section" class="btn btn-primary">Hire me</a>
+              <a href="#projects-section" class="btn btn-outline">My works</a>
+            </p>
+          </div>
+          <div class="hero-img">
+            <img src="images/bg_2.png" alt="Manoj Kumar">
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="ftco-section" id="about-section">
+    <div class="container">
+      <div class="row about-row align-items-center">
+        <div class="col-lg-5 reveal">
+          <div class="img-about">
+            <img src="images/bg_1.png" alt="Manoj Kumar">
+          </div>
+        </div>
+        <div class="col-lg-7 reveal">
+          <h1 class="ghost-heading">About</h1>
+          <h2>About Me</h2>
+          <p class="lead-text">I am a passionate B.Sc. Information Technology graduate with skills in Python, Full Stack Web Development, Networking (CCNA), and Software Development.</p>
+          <ul class="about-info">
+            <li><span>Name:</span> <span>Manoj Kumar</span></li>
+            <li><span>Date of birth:</span> <span>April 18, 2003</span></li>
+            <li><span>Address:</span> <span>Kaniyur</span></li>
+            <li><span>Zip code:</span> <span>642203</span></li>
+            <li><span>Email:</span> <span>manojofficialy@gmail.com</span></li>
+            <li><span>Phone:</span> <span>+91 63822 66830</span></li>
+          </ul>
+          <div class="counter-inline">
+            <p class="mb-4">
+              <span class="number" data-number="4">0</span>
+              <span class="number-label">Project complete</span>
+            </p>
+            <a href="./projects/Manojkumar resume IT.pdf" class="btn btn-primary">Download CV</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="ftco-section" id="education-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-10 heading-section text-center reveal">
+          <h1 class="ghost-heading ghost-center">Education</h1>
+          <h2>Education</h2>
+          <p>My educational journey has helped me develop strong technical knowledge, <br> confidence, problem-solving skills, and a passion for continuous learning.</p>
+        </div>
+      </div>
+      <div class="row edu-grid">
+        <div class="col-md-6 reveal">
+          <div class="resume-wrap">
+            <span class="date">2023-2026</span>
+            <h2>B.Sc Information Technology - 78%</h2>
+            <span class="position">Bharathiar University</span>
+            <p>I successfully completed my B.Sc. Information Technology with 78% from Sree Saraswathi Thyagaraja College (Autonomous), affiliated to Bharathiar University, a NAAC-accredited autonomous institution recognized for academic excellence and student development.</p>
+          </div>
+          <div class="resume-wrap">
+            <span class="date">2019-2020</span>
+            <h2>HSC - 60%</h2>
+            <span class="position">State Board</span>
+            <p>I completed my Higher Secondary Education at Sri Venkata Krishna Higher Secondary School, Kaniyur. This phase of my education strengthened my analytical thinking, communication skills, and preparedness for higher studies.</p>
+          </div>
+        </div>
+        <div class="col-md-6 reveal">
+          <div class="resume-wrap">
+            <span class="date">2020-2022</span>
+            <h2>Diploma in EEE - 89%</h2>
+            <span class="position">Autonomous Polytechnic</span>
+            <p>I earned my Diploma in Electrical and Electronics Engineering with 89% from Nachimuthu Polytechnic College (Autonomous), Pollachi, a prestigious institution known for its academic excellence, NBA-accredited programs, and APACC Gold Accreditation in tech edu.</p>
+          </div>
+          <div class="resume-wrap">
+            <span class="date">2017-2018</span>
+            <h2>SSLC - 75%</h2>
+            <span class="position">State Board</span>
+            <p>I completed my SSLC at Sri Venkata Krishna Higher Secondary School, Kaniyur, a renowned institution established in 1898 with over 125 years of educational excellence. My time there laid a strong foundation for my academic and personal development.</p>
+          </div>
+        </div>
+      </div>
+      <div class="row justify-content-center mt-5">
+        <div class="col-md-6 text-center reveal">
+          <a href="./projects/Manojkumar resume IT.pdf" class="btn btn-primary btn-lg">Download CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- knowledge -->
+  <section class="ftco-section" id="knowledge-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-12 heading-section text-center reveal">
+          <h1 class="ghost-heading ghost-center">Technical Knowledge</h1>
+          <h2>Technical Knowledge</h2>
+          <p>I have technical knowledge in HTML, CSS, JavaScript, Python, Flask, and MongoDB. I also have hands-on exposure to web application development and basic networking concepts through CCNA.</p>
+        </div>
+      </div>
+      <div class="row knowledge-grid">
+        <div class="col-md-4 reveal">
+          <a href="#" class="knowledge-card">
+            <span class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+            <h3>Front-end</h3>
+          </a>
+        </div>
+        <div class="col-md-4 reveal">
+          <a href="#" class="knowledge-card">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M9 3v6l-5 8a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-8V3"></path><line x1="9" y1="3" x2="15" y2="3"></line></svg></span>
+            <h3>Back-end</h3>
+          </a>
+        </div>
+        <div class="col-md-4 reveal">
+          <a href="#" class="knowledge-card">
+            <span class="icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path></svg></span>
+            <h3>Database</h3>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="ftco-section" id="skills-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-12 heading-section text-center reveal">
+          <h1 class="ghost-heading ghost-center">Skills</h1>
+          <h2>My Skills</h2>
+          <p>My skils are HTML, CSS, JavaScript, React, Python and MongoDB. <br> I also have basic knowledge in MERN stack and web development.<br></p>
+        </div>
+      </div>
+      <div class="row skills-grid">
+        <div class="col-md-6 reveal">
+          <div class="progress-wrap">
+            <h3>HTML</h3><span>85%</span>
+            <div class="progress"><div class="progress-bar" data-value="85"></div></div>
+          </div>
+        </div>
+        <div class="col-md-6 reveal">
+          <div class="progress-wrap">
+            <h3>Python</h3><span>75%</span>
+            <div class="progress"><div class="progress-bar" data-value="75"></div></div>
+          </div>
+        </div>
+        <div class="col-md-6 reveal">
+          <div class="progress-wrap">
+            <h3>CSS</h3><span>75%</span>
+            <div class="progress"><div class="progress-bar" data-value="75"></div></div>
+          </div>
+        </div>
+        <div class="col-md-6 reveal">
+          <div class="progress-wrap">
+            <h3>MongoDB</h3><span>70%</span>
+            <div class="progress"><div class="progress-bar" data-value="70"></div></div>
+          </div>
+        </div>
+        <div class="col-md-6 reveal">
+          <div class="progress-wrap">
+            <h3>Javascript</h3><span>65%</span>
+            <div class="progress"><div class="progress-bar" data-value="65"></div></div>
+          </div>
+        </div>
+        <div class="col-md-6 reveal">
+          <div class="progress-wrap">
+            <h3>CCNA</h3><span>80%</span>
+            <div class="progress"><div class="progress-bar" data-value="80"></div></div>
+          </div>
+        </div>
+        <div class="col-md-6 reveal">
+          <div class="progress-wrap">
+            <h3>React</h3><span>75%</span>
+            <div class="progress"><div class="progress-bar" data-value="75"></div></div>
+          </div>
+        </div>
+        <div class="col-md-6 reveal">
+          <div class="progress-wrap">
+            <h3>UI Design</h3><span>95%</span>
+            <div class="progress"><div class="progress-bar" data-value="95"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="ftco-section" id="projects-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-12 heading-section text-center reveal">
+          <h1 class="ghost-heading ghost-center">Projects</h1>
+          <h2>My Projects</h2>
+          <p>I gained practical knowledge in web application development, activity tracking, food listing, and database handling using the MERN Stack.</p>
+        </div>
+      </div>
+      <div class="row projects-grid">
+        <div class="col-md-8 reveal">
+          <div class="project" style="background-image:url(images/food_save.jpg);">
+            <div class="overlay"></div>
+            <div class="text">
+              <i class="fas fa-leaf"></i>
+              <h3><a href="./projects/food project success/public/index.html">Food Save Waste Management System</a></h3>
+              <span>Website</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-8 reveal">
+          <div class="project" style="background-image:url(images/fitness_1.jpg);">
+            <div class="overlay"></div>
+            <div class="text">
+              <i class="fas fa-leaf"></i>
+              <h3><a href="./projects/rhythm/frontend/index.html">Rhythm Fitness</a></h3>
+              <span>Web Design</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-8 reveal">
+          <div class="project" style="background-image:url(images/vechile.jpeg);">
+            <div class="overlay"></div>
+            <div class="text">
+              <h3><a href="./projects/college-placement-system/frontend/index.html">Vehicle Accident Prevention System</a></h3>
+              <span>Using Arduino</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-8 reveal">
+          <div class="project" style="background-image:url(images/bus_ticket_book.jpg);">
+            <div class="overlay"></div>
+            <div class="text">
+              <i class="fas fa-leaf"></i>
+              <h3><a href="./projects/bus-booking-system/frontend/index.html">Bus Ticket Booking System</a></h3>
+              <span>Web Design</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-8 reveal">
+          <div class="project" style="background-image:url(images/project-6.jpg);">
+            <div class="overlay"></div>
+            <div class="text">
+              <i class="fas fa-leaf"></i>
+              <h3><a href="./projects/registration-system/frontend/index.html">Student Form</a></h3>
+              <span>Web Design</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-8 reveal">
+          <div class="project" style="background-image:url(images/project-2.jpg);">
+            <div class="overlay"></div>
+            <div class="text">
+              <i class="fas fa-leaf"></i>
+              <h3><a href="./projects/project-validation/index.html">Professional Student Form</a></h3>
+              <span>Web Design</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-8 reveal">
+          <div class="project" style="background-image:url(images/train_ticket.webp);">
+            <div class="overlay"></div>
+            <div class="text">
+              <i class="fas fa-leaf"></i>
+              <h3><a href="./projects/train-booking-system/frontend/index.html">Train Booking System</a></h3>
+              <span>Web Design</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-8 reveal">
+          <div class="project" style="background-image:url(images/movie_booking.jpg);">
+            <div class="overlay"></div>
+            <div class="text">
+              <i class="fas fa-leaf"></i>
+              <h3><a href="./projects/cinema-booking-system-add/frontend/index.html">Cinema Booking System</a></h3>
+              <span>Web Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTER -->
+  <section class="ftco-counter" id="section-counter" style="background-image:url(images/bg_1.jpg);">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="row counter-grid">
+        <div class="col-md reveal">
+          <div class="block-18">
+            <strong class="number" data-number="10">0</strong>
+            <span>UI Design</span>
+          </div>
+        </div>
+        <div class="col-md reveal">
+          <div class="block-18">
+            <strong class="number" data-number="12">0</strong>
+            <span>Frontend Projects</span>
+          </div>
+        </div>
+        <div class="col-md reveal">
+          <div class="block-18">
+            <strong class="number" data-number="5">0</strong>
+            <span>Backend Projects</span>
+          </div>
+        </div>
+        <div class="col-md reveal">
+          <div class="block-18">
+            <strong class="number" data-number="4">0</strong>
+            <span>Database</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIRE ME -->
+  <section class="ftco-hireme" style="background-image:url(images/bg_1.jpg);">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-7 text-center reveal">
+          <h2>I'm <span>Interested</span> in <br> Python Full Stack Web Developer </h2> </h2>
+          <p>Aspiring Python Full Stack Web Developer with knowledge of HTML, CSS, JavaScript, Python, Flask, and Database Management.</p>
+          <a href="#contact-section" class="btn btn-primary">Hire me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="ftco-section contact-section" id="contact-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-7 heading-section text-center reveal">
+          <h1 class="ghost-heading ghost-center">Contact</h1>
+          <h2>Contact Me</h2>
+          <p>Feel free to contact me for opportunities, collaborations, or professional discussions. I am always ready to learn, grow, and take on new challenges.</p>
+        </div>
+      </div>
+      <div class="row contact-info">
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="box">
+            <div class="icon">₹</div>
+            <h3>Address</h3>
+            <p>9/571c Block, Oviyas bakery, Siruvani Main Road, Pachapalayam. Coimbatore-641010</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="box">
+            <div class="icon">📞</div>
+            <h3>Contact Number</h3>
+            <div class="text"><a href="tel:+916382266830">+91 63822 66830</a></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="box">
+            <div class="icon">✉</div>
+            <h3>Email Address</h3>
+            <div class="text"><a href="mailto:manojofficialy@gmail.com">manojofficialy@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="box">
+            <div class="icon">🌐</div>
+            <h3>LinkedIn</h3>
+            <div class="text"><a href="https://www.linkedin.com/in/manoj-kumar-3186b127b" target="_blank" rel="noopener">linkedin.com/in/manoj-kumar-3186b127b</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="ftco-footer">
+    <div class="container">
+      <div class="row footer-grid">
+        <div class="col-md">
+          <h2 class="footer-heading">About</h2>
+          <p>Passionate about continuous learning and innovation, I am eager to apply my technical skills, and grow as a Full Stack Developer in the IT industry.</p>
+          <ul class="footer-social">
+            <li><a href="tel:+916382266830"><i class="bi bi-telephone"></i></a></li>
+            <li><a href="mailto:manojofficialy@gmail.com"><i class="bi bi-envelope"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/manoj-kumar-3186b127b" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a></li>
+            <li><a href="#"><i class="bi bi-whatsapp"></i></a></li>
+          </ul>
+        </div>
+        <div class="col-md">
+          <h2 class="footer-heading">Links</h2>
+          <ul class="footer-links">
+            <li><a href="#home-section"><i class="bi bi-arrow-right"></i>Home</a></li>
+            <li><a href="#about-section"><i class="bi bi-arrow-right"></i>About</a></li>
+            <li><a href="#knowledge-section"><i class="bi bi-arrow-right"></i>knowledge</a></li>
+            <li><a href="#projects-section"><i class="bi bi-arrow-right"></i>Projects</a></li>
+            <li><a href="#contact-section"><i class="bi bi-arrow-right"></i>Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md">
+          <h2 class="footer-heading">knowledge</h2>
+          <ul class="footer-links">
+            <li><a href="#"><i class="bi bi-arrow-right"></i>Front-end</a></li>
+            <li><a href="#"><i class="bi bi-arrow-right"></i>Back-end</a></li>
+            <li><a href="#"><i class="bi bi-arrow-right"></i>Database</a></li>
+            <li><a href="#"><i class="bi bi-arrow-right"></i>CCNA</a></li>
+          </ul>
+        </div>
+        <div class="col-md">
+          <h2 class="footer-heading">Have a Question?</h2>
+          <ul class="footer-contact">
+            <li><i class="bi bi-geo-alt"></i><span>9/571c Block, Oviyas bakery, Siruvani Main Road, Pachapalayam. Coimbatore-641010</span></li>
+            <li><a href="tel:+916382266830"><i class="bi bi-telephone"></i><span>+91 63822 66830</span></a></li>
+            <li><a href="mailto:manojofficialy@gmail.com"><i class="bi bi-envelope"></i><span>manojofficialy@gmail.com</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12 text-center footer-bottom">
+          <p>Thanks for visiting my portfolio <i class="bi bi-heart-fill" style="color:#F96D00;"></i> by <a href="https://www.linkedin.com/in/manoj-kumar-3186b127b" target="_blank" rel="noopener">Manoj</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+  /* ---------- Page loader ---------- */
+  var loader = document.getElementById('page-loader');
+  window.addEventListener('load', function () {
+    if (loader) loader.classList.add('done');
+  });
+  // fallback in case load already fired
+  setTimeout(function () { if (loader) loader.classList.add('done'); }, 1200);
+
+  /* ---------- Mobile nav toggle ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var navMenu   = document.getElementById('ftco-nav');
+  if (navToggle && navMenu) {
+    navToggle.addEventListener('click', function () {
+      navMenu.classList.toggle('open');
+      var expanded = navMenu.classList.contains('open');
+      navToggle.setAttribute('aria-expanded', expanded);
+    });
+    navMenu.querySelectorAll('.nav-link').forEach(function (link) {
+      link.addEventListener('click', function () { navMenu.classList.remove('open'); });
+    });
+  }
+
+  /* ---------- Hero slider (auto-advance + dots) ---------- */
+  var slides = document.querySelectorAll('.hero-slider .slide');
+  var dotsWrap = document.getElementById('sliderDots');
+  var current = 0;
+  var sliderTimer;
+
+  if (slides.length > 1) {
+    slides.forEach(function (_, i) {
+      var dot = document.createElement('button');
+      if (i === 0) dot.classList.add('active');
+      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      dot.addEventListener('click', function () { goToSlide(i); resetTimer(); });
+      dotsWrap.appendChild(dot);
+    });
+
+    function goToSlide(index) {
+      slides[current].classList.remove('active');
+      dotsWrap.children[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+      dotsWrap.children[current].classList.add('active');
+    }
+
+    function nextSlide() {
+      goToSlide((current + 1) % slides.length);
+    }
+
+    function resetTimer() {
+      clearInterval(sliderTimer);
+      sliderTimer = setInterval(nextSlide, 5000);
+    }
+
+    resetTimer();
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in-view'); });
+  }
+
+  /* ---------- Animated counters ---------- */
+  function animateNumber(el) {
+    var target = parseInt(el.getAttribute('data-number'), 10) || 0;
+    var duration = 1400;
+    var startTime = null;
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      var progress = Math.min((timestamp - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target);
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = target;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  var counterEls = document.querySelectorAll('.number[data-number]');
+  if ('IntersectionObserver' in window) {
+    var counterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateNumber(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counterEls.forEach(function (el) { counterObserver.observe(el); });
+  }
+
+  /* ---------- Animated skill bars ---------- */
+  var barEls = document.querySelectorAll('.progress-bar[data-value]');
+  if ('IntersectionObserver' in window) {
+    var barObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var bar = entry.target;
+          var value = bar.getAttribute('data-value');
+          requestAnimationFrame(function () { bar.style.width = value + '%'; });
+          barObserver.unobserve(bar);
+        }
+      });
+    }, { threshold: 0.4 });
+    barEls.forEach(function (el) { barObserver.observe(el); });
+  } else {
+    barEls.forEach(function (el) { el.style.width = el.getAttribute('data-value') + '%'; });
+  }
+
+  /* ---------- Active nav link on scroll (scrollspy) ---------- */
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.nav-link');
+
+  function onScrollSpy() {
+    var scrollPos = window.scrollY + 120;
+    sections.forEach(function (section) {
+      var top = section.offsetTop;
+      var bottom = top + section.offsetHeight;
+      var id = section.getAttribute('id');
+      var link = document.querySelector('.nav-link[href="#' + id + '"]');
+      if (!link) return;
+      if (scrollPos >= top && scrollPos < bottom) {
+        navLinks.forEach(function (l) { l.classList.remove('active'); });
+        link.classList.add('active');
+      }
+    });
+  }
+  window.addEventListener('scroll', onScrollSpy, { passive: true });
+  onScrollSpy();
+
+});
+  </script>
+</body>
+</html>

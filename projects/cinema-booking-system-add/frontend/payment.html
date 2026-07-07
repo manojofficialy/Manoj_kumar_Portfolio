@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - CineMax</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">CineMax</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="movies.html">Movies</a></li>
+                <li><a href="payment.html" class="active">Payment</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <!-- Dynamically filled -->
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Booking Steps -->
+            <div class="booking-steps">
+                <div class="step completed">
+                    <div class="step-number">1</div>
+                    <span>Select Movie</span>
+                </div>
+                <div class="step completed">
+                    <div class="step-number">2</div>
+                    <span>Select Seats</span>
+                </div>
+                <div class="step completed">
+                    <div class="step-number">3</div>
+                    <span>Booking Details</span>
+                </div>
+                <div class="step active">
+                    <div class="step-number">4</div>
+                    <span>Payment</span>
+                </div>
+            </div>
+
+            <div class="payment-container">
+                <div class="payment-summary">
+                    <h2>Payment Summary</h2>
+                    <div id="paymentDetails">
+                        <!-- Payment details will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="payment-methods-container">
+                    <h2>Select Payment Method</h2>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method" onclick="selectPaymentMethod('card')">
+                            <input type="radio" name="paymentMethod" value="card" id="cardPayment">
+                            <label for="cardPayment">
+                                <strong>Credit/Debit Card</strong>
+                                <span>Visa, MasterCard, American Express</span>
+                            </label>
+                        </div>
+
+                        <div class="payment-method" onclick="selectPaymentMethod('paypal')">
+                            <input type="radio" name="paymentMethod" value="paypal" id="paypalPayment">
+                            <label for="paypalPayment">
+                                <strong>PayPal</strong>
+                                <span>Secure online payments</span>
+                            </label>
+                        </div>
+
+                        <div class="payment-method" onclick="selectPaymentMethod('upi')">
+                            <input type="radio" name="paymentMethod" value="upi" id="upiPayment">
+                            <label for="upiPayment">
+                                <strong>UPI</strong>
+                                <span>Google Pay, PhonePe, Paytm</span>
+                            </label>
+                        </div>
+
+                        <div class="payment-method" onclick="selectPaymentMethod('netbanking')">
+                            <input type="radio" name="paymentMethod" value="netbanking" id="netbankingPayment">
+                            <label for="netbankingPayment">
+                                <strong>Net Banking</strong>
+                                <span>All major banks supported</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Card Payment Form -->
+                    <div id="cardForm" class="payment-form hidden">
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date</label>
+                                <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardHolder">Card Holder Name</label>
+                            <input type="text" id="cardHolder" placeholder="John Doe">
+                        </div>
+                    </div>
+
+                    <div class="payment-security">
+                        <div class="security-features">
+                            <span>🔒 SSL Secure</span>
+                            <span>🛡️ PCI Compliant</span>
+                            <span>✅ 3D Secure</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-actions">
+                        <button class="btn btn-secondary" onclick="goBackToBooking()">Back</button>
+                        <button class="btn btn-primary" onclick="processPayment()" id="payNowBtn">
+                            Pay Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CineMax</h3>
+                    <p>Secure payment processing</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Security</h3>
+                    <ul>
+                        <li>256-bit SSL Encryption</li>
+                        <li>PCI DSS Compliant</li>
+                        <li>No data stored on our servers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        let selectedPaymentMethod = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            cinemaSystem.updateUIForAuth();
+            loadPaymentSummary();
+            setupPaymentForm();
+        });
+
+        function loadPaymentSummary() {
+            const selectedSeats = JSON.parse(localStorage.getItem('selectedSeats') || '[]');
+            const selectedShowtime = JSON.parse(localStorage.getItem('selectedShowtime') || '{}');
+            const movieId = localStorage.getItem('selectedMovie');
+            const totalAmount = localStorage.getItem('totalAmount');
+            
+            if (!selectedSeats.length || !selectedShowtime.time) {
+                cinemaSystem.showNotification('Invalid booking data', 'error');
+                setTimeout(() => {
+                    window.location.href = 'movies.html';
+                }, 2000);
+                return;
+            }
+
+            const movies = {
+                '1': { title: 'Avengers: Endgame' },
+                '2': { title: 'The Batman' },
+                '3': { title: 'Spider-Man: No Way Home' },
+                '4': { title: 'Dune' }
+            };
+
+            const movie = movies[movieId] || { title: 'Selected Movie' };
+            const ticketAmount = parseInt(totalAmount);
+            const bookingFee = 2;
+            const total = ticketAmount + bookingFee;
+
+            const paymentDetails = document.getElementById('paymentDetails');
+            paymentDetails.innerHTML = `
+                <div class="summary-item">
+                    <strong>Movie:</strong> ${movie.title}
+                </div>
+                <div class="summary-item">
+                    <strong>Showtime:</strong> ${new Date(selectedShowtime.time).toLocaleString()}
+                </div>
+                <div class="summary-item">
+                    <strong>Seats:</strong> ${selectedSeats.map(seat => seat.id).join(', ')}
+                </div>
+                <div class="summary-item">
+                    <strong>Ticket Price:</strong> $${ticketAmount}
+                </div>
+                <div class="summary-item">
+                    <strong>Booking Fee:</strong> $${bookingFee}
+                </div>
+                <div class="summary-item total">
+                    <strong>Total Amount:</strong> $${total}
+                </div>
+            `;
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            
+            // Hide all forms
+            document.querySelectorAll('.payment-form').forEach(form => {
+                form.classList.add('hidden');
+            });
+            
+            // Show selected form if it exists
+            const formId = method + 'Form';
+            const form = document.getElementById(formId);
+            if (form) {
+                form.classList.remove('hidden');
+            }
+            
+            // Update radio button
+            document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+                radio.checked = radio.value === method;
+            });
+            
+            updatePayButton();
+        }
+
+        function setupPaymentForm() {
+            // Format card number
+            document.getElementById('cardNumber')?.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                let matches = value.match(/\d{4,16}/g);
+                let match = matches && matches[0] || '';
+                let parts = [];
+                
+                for (let i = 0; i < match.length; i += 4) {
+                    parts.push(match.substring(i, i + 4));
+                }
+                
+                if (parts.length) {
+                    e.target.value = parts.join(' ');
+                }
+            });
+
+            // Format expiry date
+            document.getElementById('expiryDate')?.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 2) {
+                    e.target.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                }
+            });
+        }
+
+        function updatePayButton() {
+            const payBtn = document.getElementById('payNowBtn');
+            if (selectedPaymentMethod) {
+                payBtn.disabled = false;
+                payBtn.textContent = `Pay with ${selectedPaymentMethod.toUpperCase()}`;
+            } else {
+                payBtn.disabled = true;
+            }
+        }
+
+        function processPayment() {
+            if (!selectedPaymentMethod) {
+                cinemaSystem.showNotification('Please select a payment method', 'error');
+                return;
+            }
+
+            // For demo purposes, we'll simulate successful payment
+            const payBtn = document.getElementById('payNowBtn');
+            payBtn.disabled = true;
+            payBtn.innerHTML = '<div class="spinner-small"></div> Processing...';
+
+            // Simulate payment processing
+            setTimeout(() => {
+                cinemaSystem.showNotification('Payment successful!', 'success');
+                
+                // Generate booking confirmation
+                const bookingId = 'BK' + Date.now();
+                localStorage.setItem('lastBookingId', bookingId);
+                
+                // Redirect to confirmation page
+                setTimeout(() => {
+                    window.location.href = 'booking-confirmation.html';
+                }, 2000);
+            }, 3000);
+        }
+
+        function goBackToBooking() {
+            window.location.href = 'booking.html';
+        }
+    </script>
+</body>
+</html>

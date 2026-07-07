@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Seats - CineMax</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">CineMax</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="movies.html">Movies</a></li>
+                <li><a href="seats.html" class="active">Select Seats</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <!-- Dynamically filled -->
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Booking Steps -->
+            <div class="booking-steps">
+                <div class="step completed">
+                    <div class="step-number">1</div>
+                    <span>Select Movie</span>
+                </div>
+                <div class="step active">
+                    <div class="step-number">2</div>
+                    <span>Select Seats</span>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <span>Booking Details</span>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <span>Payment</span>
+                </div>
+            </div>
+
+            <div class="seats-selection">
+                <div class="movie-info" id="movieInfo">
+                    <h2>Loading movie details...</h2>
+                </div>
+
+                <!-- Showtime Selection -->
+                <div class="showtime-selection">
+                    <h3>Select Showtime</h3>
+                    <div class="showtime-buttons" id="showtimeButtons">
+                        <!-- Showtimes will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Theater Layout -->
+                <div class="theater-layout">
+                    <div class="screen">SCREEN</div>
+                    
+                    <div class="seats-legend">
+                        <div class="legend-item">
+                            <div class="seat available"></div>
+                            <span>Available</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="seat selected"></div>
+                            <span>Selected</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="seat occupied"></div>
+                            <span>Occupied</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="seat vip"></div>
+                            <span>VIP</span>
+                        </div>
+                    </div>
+
+                    <div class="seats-container" id="seatsContainer">
+                        <!-- Seats will be generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Booking Summary -->
+                <div class="booking-summary" id="bookingSummary">
+                    <h3>Booking Summary</h3>
+                    <div class="summary-details">
+                        <p><strong>Selected Seats:</strong> <span id="selectedSeatsCount">0</span></p>
+                        <p><strong>Regular Seats:</strong> <span id="regularSeatsCount">0</span> x $12</p>
+                        <p><strong>VIP Seats:</strong> <span id="vipSeatsCount">0</span> x $18</p>
+                        <p><strong>Total Price:</strong> $<span id="totalPrice">0</span></p>
+                        <button class="btn btn-primary" onclick="proceedToBooking()" disabled id="proceedBtn">
+                            Proceed to Booking
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CineMax</h3>
+                    <p>Your favorite cinema experience</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Need Help?</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact Support</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        let selectedShowtime = null;
+        let selectedSeats = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            cinemaSystem.updateUIForAuth();
+            loadMovieDetails();
+            loadShowtimes();
+            loadSeats();
+        });
+
+        function loadMovieDetails() {
+            const movieId = localStorage.getItem('selectedMovie');
+            if (!movieId) {
+                cinemaSystem.showNotification('Please select a movie first', 'error');
+                setTimeout(() => {
+                    window.location.href = 'movies.html';
+                }, 2000);
+                return;
+            }
+
+            // Demo movie data
+            const movies = {
+                '1': {
+                    title: 'Avengers: Endgame',
+                    duration: 181,
+                    genre: ['Action', 'Adventure', 'Sci-Fi'],
+                    rating: 8.4
+                },
+                '2': {
+                    title: 'The Batman',
+                    duration: 176,
+                    genre: ['Action', 'Crime', 'Drama'],
+                    rating: 7.8
+                },
+                '3': {
+                    title: 'Spider-Man: No Way Home',
+                    duration: 148,
+                    genre: ['Action', 'Adventure', 'Fantasy'],
+                    rating: 8.2
+                },
+                '4': {
+                    title: 'Dune',
+                    duration: 155,
+                    genre: ['Adventure', 'Drama', 'Sci-Fi'],
+                    rating: 8.0
+                }
+            };
+
+            const movie = movies[movieId] || {
+                title: 'Movie Not Found',
+                duration: 120,
+                genre: ['Unknown'],
+                rating: 0
+            };
+
+            document.getElementById('movieInfo').innerHTML = `
+                <h2>${movie.title}</h2>
+                <p>${movie.genre.join(', ')} • ${movie.duration} min • Rating: ${movie.rating}/10</p>
+            `;
+        }
+
+        function loadShowtimes() {
+            const showtimes = [
+                { time: "2024-01-15T10:00:00", theater: "Screen 1" },
+                { time: "2024-01-15T13:30:00", theater: "Screen 1" },
+                { time: "2024-01-15T16:00:00", theater: "Screen 2" },
+                { time: "2024-01-15T19:00:00", theater: "Screen 1" },
+                { time: "2024-01-15T21:30:00", theater: "Screen 3" }
+            ];
+
+            const container = document.getElementById('showtimeButtons');
+            container.innerHTML = showtimes.map(showtime => `
+                <button class="showtime-btn" onclick="selectShowtime('${showtime.time}', '${showtime.theater}')">
+                    ${new Date(showtime.time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                    <br>
+                    <small>${showtime.theater}</small>
+                </button>
+            `).join('');
+        }
+
+        function selectShowtime(time, theater) {
+            selectedShowtime = { time, theater };
+            
+            // Update UI
+            document.querySelectorAll('.showtime-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            cinemaSystem.showNotification(`Showtime selected: ${new Date(time).toLocaleTimeString()} - ${theater}`, 'success');
+            updateProceedButton();
+        }
+
+        function loadSeats() {
+            const rows = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+            const seatsPerRow = 10;
+            const seatsContainer = document.getElementById('seatsContainer');
+            
+            let seatsHTML = '';
+            
+            rows.forEach(row => {
+                seatsHTML += `<div class="row-label">${row}</div>`;
+                for (let i = 1; i <= seatsPerRow; i++) {
+                    const seatId = `${row}${i}`;
+                    const isVip = row === 'A' || row === 'B';
+                    const isOccupied = Math.random() > 0.8; // 20% chance of being occupied
+                    
+                    seatsHTML += `
+                        <div class="seat ${isVip ? 'vip' : 'regular'} ${isOccupied ? 'occupied' : 'available'}" 
+                             onclick="selectSeat('${seatId}', ${isVip}, ${isOccupied})" 
+                             id="seat-${seatId}"
+                             data-seat="${seatId}"
+                             data-type="${isVip ? 'vip' : 'regular'}">
+                            ${i}
+                        </div>
+                    `;
+                }
+                seatsHTML += `<div class="row-label">${row}</div>`;
+            });
+            
+            seatsContainer.innerHTML = seatsHTML;
+        }
+
+        function selectSeat(seatId, isVip, isOccupied) {
+            if (isOccupied) {
+                cinemaSystem.showNotification('This seat is already occupied', 'error');
+                return;
+            }
+
+            const seatElement = document.getElementById(`seat-${seatId}`);
+            const seatIndex = selectedSeats.findIndex(seat => seat.id === seatId);
+
+            if (seatIndex > -1) {
+                // Deselect seat
+                selectedSeats.splice(seatIndex, 1);
+                seatElement.classList.remove('selected');
+                seatElement.classList.add('available');
+            } else {
+                // Select seat
+                selectedSeats.push({
+                    id: seatId,
+                    type: isVip ? 'vip' : 'regular',
+                    price: isVip ? 18 : 12
+                });
+                seatElement.classList.remove('available');
+                seatElement.classList.add('selected');
+            }
+
+            updateBookingSummary();
+            updateProceedButton();
+        }
+
+        function updateBookingSummary() {
+            const regularSeats = selectedSeats.filter(seat => seat.type === 'regular');
+            const vipSeats = selectedSeats.filter(seat => seat.type === 'vip');
+            
+            const regularTotal = regularSeats.length * 12;
+            const vipTotal = vipSeats.length * 18;
+            const total = regularTotal + vipTotal;
+
+            document.getElementById('selectedSeatsCount').textContent = selectedSeats.length;
+            document.getElementById('regularSeatsCount').textContent = regularSeats.length;
+            document.getElementById('vipSeatsCount').textContent = vipSeats.length;
+            document.getElementById('totalPrice').textContent = total;
+        }
+
+        function updateProceedButton() {
+            const proceedBtn = document.getElementById('proceedBtn');
+            proceedBtn.disabled = selectedSeats.length === 0 || !selectedShowtime;
+        }
+
+        function proceedToBooking() {
+            if (!selectedShowtime) {
+                cinemaSystem.showNotification('Please select a showtime', 'error');
+                return;
+            }
+
+            if (selectedSeats.length === 0) {
+                cinemaSystem.showNotification('Please select at least one seat', 'error');
+                return;
+            }
+
+            // Store selected data for booking page
+            localStorage.setItem('selectedSeats', JSON.stringify(selectedSeats));
+            localStorage.setItem('selectedShowtime', JSON.stringify(selectedShowtime));
+            localStorage.setItem('totalAmount', selectedSeats.reduce((sum, seat) => sum + seat.price, 0));
+            
+            window.location.href = 'booking.html';
+        }
+    </script>
+</body>
+</html>

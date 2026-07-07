@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Placement System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">College<span>Placement</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+                        <li><a href="#" class="nav-link" data-page="students">Students</a></li>
+                        <li><a href="#" class="nav-link" data-page="teachers">Teachers</a></li>
+                        <li><a href="#" class="nav-link" data-page="companies">Companies</a></li>
+                        <li><a href="#" class="nav-link" data-page="jobs">Jobs</a></li>
+                        <li><a href="#" class="nav-link" data-page="applications">Applications</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-primary" id="loginBtn">Login</button>
+                    <button class="btn btn-secondary" id="registerBtn">Register</button>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <span id="userName"></span>
+                        <button class="btn btn-danger" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Dashboard Page -->
+        <section id="dashboard" class="page active">
+            <h2 class="page-title">Dashboard</h2>
+            <div id="dashboardStats" class="dashboard-cards">
+                <!-- Stats will be loaded by JavaScript -->
+            </div>
+            <div class="card">
+                <h3>Recent Job Postings</h3>
+                <div id="recentJobs">
+                    <!-- Recent jobs will be loaded by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Students Page -->
+        <section id="students" class="page">
+            <div class="page-header">
+                <h2 class="page-title">Students</h2>
+                <button class="btn btn-primary" id="addStudentBtn">Add Student</button>
+            </div>
+            <div class="card">
+                <div class="table-responsive">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Roll No</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Students data will be loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teachers Page -->
+        <section id="teachers" class="page">
+            <div class="page-header">
+                <h2 class="page-title">Teachers</h2>
+                <button class="btn btn-primary" id="addTeacherBtn">Add Teacher</button>
+            </div>
+            <div class="card">
+                <div class="table-responsive">
+                    <table id="teachersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Teachers data will be loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Companies Page -->
+        <section id="companies" class="page">
+            <div class="page-header">
+                <h2 class="page-title">Companies</h2>
+                <button class="btn btn-primary" id="addCompanyBtn">Add Company</button>
+            </div>
+            <div class="card">
+                <div class="table-responsive">
+                    <table id="companiesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Company Name</th>
+                                <th>Description</th>
+                                <th>Address</th>
+                                <th>Website</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Companies data will be loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jobs Page -->
+        <section id="jobs" class="page">
+            <div class="page-header">
+                <h2 class="page-title">Jobs</h2>
+                <button class="btn btn-primary" id="addJobBtn">Add Job</button>
+            </div>
+            <div id="jobsList">
+                <!-- Jobs will be loaded by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Applications Page -->
+        <section id="applications" class="page">
+            <h2 class="page-title">Job Applications</h2>
+            <div class="card">
+                <div class="table-responsive">
+                    <table id="applicationsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Job</th>
+                                <th>Applicant</th>
+                                <th>Status</th>
+                                <th>Applied Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Applications data will be loaded by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="authForms">
+                <!-- Login and Register forms will be loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="studentModalTitle">Add Student</h3>
+            <form id="studentForm">
+                <input type="hidden" id="studentId">
+                <div class="form-group">
+                    <label for="studentName">Name *</label>
+                    <input type="text" id="studentName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentEmail">Email *</label>
+                    <input type="email" id="studentEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentPhone">Phone *</label>
+                    <input type="tel" id="studentPhone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentPassword">Password *</label>
+                    <input type="password" id="studentPassword" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="studentRollNo">Roll No *</label>
+                    <input type="text" id="studentRollNo" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentBio">Bio</label>
+                    <textarea id="studentBio" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="studentSkills">Skills (comma separated)</label>
+                    <input type="text" id="studentSkills" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="studentLinkedIn">LinkedIn Link</label>
+                    <input type="url" id="studentLinkedIn" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="studentGitHub">GitHub Link</label>
+                    <input type="url" id="studentGitHub" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="studentResume">Resume</label>
+                    <input type="file" id="studentResume" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="studentProfilePic">Profile Picture</label>
+                    <input type="file" id="studentProfilePic" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-success">Save Student</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Teacher Modal -->
+    <div id="teacherModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="teacherModalTitle">Add Teacher</h3>
+            <form id="teacherForm">
+                <input type="hidden" id="teacherId">
+                <div class="form-group">
+                    <label for="teacherName">Name *</label>
+                    <input type="text" id="teacherName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacherEmail">Email *</label>
+                    <input type="email" id="teacherEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacherPhone">Phone *</label>
+                    <input type="tel" id="teacherPhone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacherPassword">Password *</label>
+                    <input type="password" id="teacherPassword" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-success">Save Teacher</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Company Modal -->
+    <div id="companyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="companyModalTitle">Add Company</h3>
+            <form id="companyForm">
+                <input type="hidden" id="companyId">
+                <div class="form-group">
+                    <label for="companyName">Company Name *</label>
+                    <input type="text" id="companyName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="companyDescription">Description *</label>
+                    <textarea id="companyDescription" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="companyAddress">Address *</label>
+                    <textarea id="companyAddress" class="form-control" rows="2" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="companyWebsite">Website Link</label>
+                    <input type="url" id="companyWebsite" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-success">Save Company</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Job Modal -->
+    <div id="jobModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="jobModalTitle">Add Job</h3>
+            <form id="jobForm">
+                <input type="hidden" id="jobId">
+                <div class="form-group">
+                    <label for="jobPosition">Position *</label>
+                    <input type="text" id="jobPosition" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="jobCompany">Company *</label>
+                    <select id="jobCompany" class="form-control" required>
+                        <!-- Companies will be populated by JavaScript -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="jobDescription">Job Description *</label>
+                    <textarea id="jobDescription" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="jobRequirements">Requirements *</label>
+                    <textarea id="jobRequirements" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="jobPayRate">Pay Rate *</label>
+                    <input type="text" id="jobPayRate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="jobLastDate">Last Date to Apply *</label>
+                    <input type="date" id="jobLastDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="jobMaxApplicants">Max. Applicants *</label>
+                    <input type="number" id="jobMaxApplicants" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-success">Save Job</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 College Placement System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/students.js"></script>
+    <script src="js/teachers.js"></script>
+    <script src="js/companies.js"></script>
+    <script src="js/jobs.js"></script>
+    <script src="js/applications.js"></script>
+</body>
+</html>
